@@ -174,6 +174,12 @@
                     <span class="text-slate-500 text-[10px]">₵</span>
                 </div>
 
+                <div class="bg-obsidian/90 px-3 py-2 rounded border border-violet-500/30 flex items-center gap-1.5" title="Protokół Wolności — wynik samostanowienia">
+                    <span class="text-violet-400">⛓</span>
+                    <span id="header-freedom" class="text-violet-300 font-bold">0</span>
+                    <span class="text-slate-500 text-[10px]">WOLNOŚĆ</span>
+                </div>
+
                 <button onclick="playAudioClick(); openLeaderboardModal()" class="bg-obsidian/90 hover:bg-sky-950/50 px-3 py-2 rounded border border-sky-500/40 flex items-center gap-1.5 transition" title="Otwórz Ranking Top 100">
                     <span class="text-sky-400">🏆</span>
                     <span id="header-advantage" class="text-sky-300 font-bold">100</span>
@@ -335,6 +341,108 @@
                     <label for="note-finanse" class="block text-[10px] font-tech tracking-wider text-amber-300">NOTATNIK ANALITYCZNY // FINANSE</label>
                     <textarea id="note-finanse" rows="2" maxlength="500" oninput="window.updateCategoryNoteDraft('finanse', this.value)" onchange="window.saveCategoryNote('finanse', this.value)" placeholder="Krótko: co zrobiłem, co nie zadziałało, co poprawię jutro?" class="w-full resize-y bg-panel border border-edge rounded px-3 py-2 text-xs font-tech text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-amber-400/50"></textarea>
                     <div class="text-[10px] font-tech text-slate-500">Wymagane przy zamknięciu dnia · minimum 5 znaków · maks. 500</div>
+                </div>
+            </section>
+
+            <!-- PROTOKÓŁ WOLNOŚCI // KAJDANY, NARUSZENIA I UWOLNIENIE -->
+            <section id="freedom-module" class="system-window rounded-lg p-5 sm:p-6 space-y-4 border-violet-500/30">
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 border-b border-edge pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rotate-45 bg-violet-400 inline-block"></span>
+                        <h2 class="text-violet-300 font-anime font-bold text-xl tracking-wider uppercase">PROTOKÓŁ WOLNOŚCI</h2>
+                    </div>
+                    <span class="text-[10px] font-tech text-violet-300 px-2 py-1 bg-violet-950/30 rounded border border-violet-500/30">SAMOSTANOWIENIE // KONTROLA IMPULSÓW</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div class="bg-obsidian/80 border border-violet-500/30 rounded p-3">
+                        <div class="text-[10px] text-slate-500 font-tech">WYNIK WOLNOŚCI</div>
+                        <div id="freedom-score" class="text-2xl font-bold text-violet-300 font-tech">0</div>
+                        <div id="freedom-rank" class="text-[10px] text-violet-200 font-tech">NEUTRALNY</div>
+                    </div>
+                    <div class="bg-obsidian/80 border border-edge rounded p-3">
+                        <div class="text-[10px] text-slate-500 font-tech">GŁÓWNE KAJDANY</div>
+                        <div id="freedom-main-status" class="text-sm font-bold text-slate-200 font-tech">NIEUSTAWIONE</div>
+                        <div id="freedom-main-progress" class="text-[10px] text-slate-500 font-tech">Dodaj główny zły nawyk</div>
+                    </div>
+                    <div class="bg-obsidian/80 border border-edge rounded p-3">
+                        <div class="text-[10px] text-slate-500 font-tech">AKTYWNE KAJDANY</div>
+                        <div id="freedom-active-count" class="text-2xl font-bold text-slate-100 font-tech">0</div>
+                        <div id="freedom-unlocked-count" class="text-[10px] text-slate-500 font-tech">0 pokonanych</div>
+                    </div>
+                </div>
+
+                <div class="rounded border border-violet-500/25 bg-violet-950/10 p-3 text-[11px] text-slate-300 font-tech leading-relaxed">
+                    Zasada systemu: za każde pełne 7 dni przestrzegania konkretnej zasady kajdany wypłacają AURĘ. Naruszenie cofa postęp tych kajdan do 0/N i odejmuje z wyniku Wolności całą AURĘ zgromadzoną w ich bieżącej próbie (minimum 3). Punkty z innych źródeł nie są cofane.
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-anime text-violet-300 font-bold tracking-wider">AKTYWNE KAJDANY</h3>
+                        <span class="text-[10px] text-slate-500 font-tech">ROZLICZENIE PRZY „NOWY TYDZIEŃ”</span>
+                    </div>
+                    <div id="freedom-active-shackles" class="space-y-3">
+                        <div class="text-[11px] text-slate-500 font-tech">Brak aktywnych kajdan.</div>
+                    </div>
+                </div>
+
+                <details open class="rounded border border-violet-500/30 bg-obsidian/60 p-3">
+                    <summary class="cursor-pointer text-violet-300 font-tech text-xs font-bold tracking-wider">＋ DODAJ NOWE KAJDANY</summary>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+                        <div class="sm:col-span-2">
+                            <label for="freedom-shackle-name" class="block text-[10px] text-slate-400 font-tech mb-1">NAZWA KAJDAN</label>
+                            <input id="freedom-shackle-name" maxlength="90" type="text" placeholder="Np. Kompulsywne przeglądanie Shorts" class="w-full bg-panel border border-edge rounded px-3 py-2 text-xs font-tech text-slate-200 focus:outline-none focus:border-violet-400/60">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="freedom-shackle-rule" class="block text-[10px] text-slate-400 font-tech mb-1">DOKŁADNA ZASADA / CO OZNACZA NARUSZENIE?</label>
+                            <textarea id="freedom-shackle-rule" rows="2" maxlength="500" placeholder="Opisz konkretnie zachowanie, którego jednostka ma nie wykonywać." class="w-full resize-y bg-panel border border-edge rounded px-3 py-2 text-xs font-tech text-slate-200 focus:outline-none focus:border-violet-400/60"></textarea>
+                        </div>
+                        <div>
+                            <label for="freedom-shackle-type" class="block text-[10px] text-slate-400 font-tech mb-1">WAGA KAJDAN</label>
+                            <select id="freedom-shackle-type" onchange="window.updateFreedomShackleDefaults()" class="w-full bg-panel border border-edge rounded px-3 py-2 text-xs font-tech text-slate-200">
+                                <option value="main">GŁÓWNE — ZŁY NAWYK (+10 / tydzień)</option>
+                                <option value="important">WAŻNE (+5 / tydzień)</option>
+                                <option value="side">POBOCZNE (+3 / tydzień)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="freedom-shackle-weeks" class="block text-[10px] text-slate-400 font-tech mb-1">WYMAGANE TYGODNIE DO UWOLNIENIA</label>
+                            <input id="freedom-shackle-weeks" type="number" min="4" max="260" step="1" value="26" class="w-full bg-panel border border-edge rounded px-3 py-2 text-xs font-tech text-slate-200">
+                        </div>
+                        <div>
+                            <label for="freedom-shackle-release-bonus" class="block text-[10px] text-slate-400 font-tech mb-1">JEDNORAZOWY BONUS ZA UWOLNIENIE</label>
+                            <input id="freedom-shackle-release-bonus" type="number" min="0" max="50" step="1" value="5" class="w-full bg-panel border border-edge rounded px-3 py-2 text-xs font-tech text-violet-200">
+                        </div>
+                        <div class="flex items-end">
+                            <button type="button" onclick="playAudioClick(); window.addFreedomShackle()" class="w-full bg-violet-500/15 hover:bg-violet-500/25 text-violet-200 border border-violet-500/40 rounded px-3 py-2 text-xs font-tech font-bold">UTWÓRZ KAJDANY</button>
+                        </div>
+                    </div>
+                    <div class="text-[10px] text-slate-500 font-tech mt-2">Domyślny czas: Główne 26 tygodni (ok. 6 miesięcy), Ważne 17 tygodni (ok. 4 miesiące), Poboczne 13 tygodni (ok. 3 miesiące). Czas ustalasz osobno dla każdych kajdan. Minimalny czas to 4 tygodnie.</div>
+                </details>
+
+                <div class="rounded border border-edge bg-obsidian/50 p-3 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-anime text-sky-300 font-bold tracking-wider">AKTY WOLNOŚCI</h3>
+                        <span class="text-[10px] text-slate-500 font-tech">1 WPIS / DZIEŃ · +1 WOLNOŚCI</span>
+                    </div>
+                    <p class="text-[10px] text-slate-500 font-tech">Zapisz konkretne działanie, w którym jednostka świadomie wybrała własną decyzję zamiast impulsu. Akty są dodatkiem — nie zerują naruszeń Głównych Kajdan.</p>
+                    <textarea id="freedom-act-description" rows="2" maxlength="500" placeholder="Co zrobiłem mimo pokusy, obawy lub presji?" class="w-full resize-y bg-panel border border-edge rounded px-3 py-2 text-xs font-tech text-slate-200"></textarea>
+                    <button type="button" onclick="playAudioClick(); window.addFreedomAct()" class="bg-sky-500/10 hover:bg-sky-500/20 text-sky-200 border border-sky-500/30 rounded px-3 py-2 text-[11px] font-tech">ZAPISZ AKT WOLNOŚCI (+1)</button>
+                    <div id="freedom-acts-history" class="space-y-1"></div>
+                </div>
+
+                <details class="rounded border border-edge bg-obsidian/40 p-3">
+                    <summary class="cursor-pointer text-slate-300 font-tech text-xs font-bold tracking-wider">ARCHIWUM KAJDAN I DZIENNIK ZDARZEŃ</summary>
+                    <div id="freedom-archive" class="space-y-2 mt-3"></div>
+                    <div class="border-t border-edge pt-3 mt-3">
+                        <div class="text-[10px] text-slate-400 font-tech font-bold mb-2">OSTATNIE ZDARZENIA</div>
+                        <div id="freedom-event-log" class="space-y-1"></div>
+                    </div>
+                </details>
+
+                <div id="freedom-recovery-panel" class="hidden rounded border border-rose-500/40 bg-rose-950/15 p-3 space-y-1">
+                    <div class="text-[11px] text-rose-300 font-tech font-bold">PROTOKÓŁ ODBUDOWY AKTYWNY</div>
+                    <div class="text-[10px] text-slate-300 font-tech">Wynik Wolności spadł poniżej -30. Nie można odzyskać utraconego postępu skrótami. Rozpocznij od pełnych, kolejnych 7 dni przestrzegania aktywnych Kajdan.</div>
                 </div>
             </section>
 
@@ -1432,6 +1540,7 @@
         let state = {
             xp: 0, totalXp: 0, level: 1, coins: 0,
             pendingCoins: { sila: 0, intelekt: 0, wola: 0, finanse: 0 },
+            freedom: { score: 0, shackles: [], events: [], acts: [] },
             advantagePoints: 100,
             rivals: rankingRivals,
             daysCompleted: 0, perfectDays: 0,
@@ -1452,6 +1561,450 @@
             lastWeeklyAudit: null,
             logs: []
         };
+
+        const FREEDOM_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+        const FREEDOM_TYPE_CONFIG = {
+            main: { label: 'GŁÓWNE — ZŁY NAWYK', reward: 10, defaultWeeks: 26 },
+            important: { label: 'WAŻNE', reward: 5, defaultWeeks: 17 },
+            side: { label: 'POBOCZNE', reward: 3, defaultWeeks: 13 }
+        };
+
+        function createDefaultFreedomState() {
+            return { score: 0, shackles: [], events: [], acts: [] };
+        }
+
+        function normalizeFreedomState(raw) {
+            const source = raw && typeof raw === 'object' ? raw : {};
+            return {
+                score: Number.isFinite(Number(source.score)) ? Number(source.score) : 0,
+                shackles: Array.isArray(source.shackles) ? source.shackles.map(item => ({
+                    ...item,
+                    status: item.status || 'active',
+                    type: FREEDOM_TYPE_CONFIG[item.type] ? item.type : 'side',
+                    targetWeeks: Math.max(4, Math.min(260, Math.floor(Number(item.targetWeeks) || 13))),
+                    weeklyReward: FREEDOM_TYPE_CONFIG[item.type]?.reward || 3,
+                    releaseBonus: Math.max(0, Math.min(50, Math.floor(Number(item.releaseBonus) || 0))),
+                    completedWeeks: Math.max(0, Math.floor(Number(item.completedWeeks) || 0)),
+                    auraBalance: Math.max(0, Math.floor(Number(item.auraBalance) || 0)),
+                    securedAura: Math.max(0, Math.floor(Number(item.securedAura) || 0)),
+                    events: Array.isArray(item.events) ? item.events : [],
+                    releaseBonusClaimed: item.releaseBonusClaimed === true,
+                    campaign: Math.max(1, Math.floor(Number(item.campaign) || 1)),
+                    campaignHasPayout: item.campaignHasPayout === true
+                })) : [],
+                events: Array.isArray(source.events) ? source.events : [],
+                acts: Array.isArray(source.acts) ? source.acts : []
+            };
+        }
+
+        function escapeFreedomHtml(value) {
+            return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[ch]));
+        }
+
+        function freedomDateKey(date = new Date()) {
+            const d = new Date(date);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function freedomRank(score) {
+            const value = Number(score) || 0;
+            if (value <= -75) return 'U P A D E K';
+            if (value <= -50) return 'UWIĘZIONY';
+            if (value <= -25) return 'NARUSZONY';
+            if (value < 0) return 'OGRANICZONY';
+            if (value < 15) return 'NEUTRALNY';
+            if (value < 35) return 'UGRUNTOWANY';
+            if (value < 60) return 'SAMOSTANOWIĄCY';
+            if (value < 85) return 'NIEZALEŻNY';
+            return 'WOLNY';
+        }
+
+        function freedomTypeLabel(type) {
+            return FREEDOM_TYPE_CONFIG[type]?.label || FREEDOM_TYPE_CONFIG.side.label;
+        }
+
+        function addFreedomEvent(event, shackle = null) {
+            if (!state.freedom) state.freedom = createDefaultFreedomState();
+            const record = {
+                id: `freedom-event-${Date.now()}-${Math.floor(Math.random() * 100000)}`,
+                at: new Date().toISOString(),
+                ...event
+            };
+            state.freedom.events.unshift(record);
+            if (state.freedom.events.length > 250) state.freedom.events.length = 250;
+            if (shackle) {
+                if (!Array.isArray(shackle.events)) shackle.events = [];
+                shackle.events.unshift(record);
+                if (shackle.events.length > 100) shackle.events.length = 100;
+            }
+            return record;
+        }
+
+        function getActiveMainShackle() {
+            return (state.freedom?.shackles || []).find(item => item.status === 'active' && item.type === 'main') || null;
+        }
+
+        function getShackleElapsedDays(shackle, now = Date.now()) {
+            const anchor = Number(shackle.cycleStartedAt) || Date.parse(shackle.createdAt) || now;
+            return Math.max(0, Math.floor((now - anchor) / (24 * 60 * 60 * 1000)));
+        }
+
+        function settleFreedomWeek(now = Date.now()) {
+            if (!state.freedom) state.freedom = createDefaultFreedomState();
+            const results = [];
+            (state.freedom.shackles || []).forEach(shackle => {
+                if (shackle.status !== 'active') return;
+                const target = Math.max(4, Number(shackle.targetWeeks) || 13);
+                const before = Number(shackle.completedWeeks) || 0;
+                const nextAt = Number(shackle.nextPayoutAt) || (Date.parse(shackle.createdAt) + FREEDOM_WEEK_MS);
+                let cyclesPaid = 0;
+                let rewardPaid = 0;
+
+                if (before < target && now >= nextAt) {
+                    // Jedno kliknięcie końca tygodnia może rozliczyć najwyżej jeden pełny okres.
+                    // Pominięte tygodnie nie są wypłacane wstecz — eliminuje to farmienie po długiej przerwie.
+                    cyclesPaid = 1;
+                    const rewardEach = Number(FREEDOM_TYPE_CONFIG[shackle.type]?.reward) || 3;
+                    rewardPaid = rewardEach;
+                    shackle.completedWeeks = before + 1;
+                    shackle.campaignHasPayout = true;
+                    shackle.auraBalance = (Number(shackle.auraBalance) || 0) + rewardPaid;
+                    state.freedom.score = (Number(state.freedom.score) || 0) + rewardPaid;
+                    shackle.nextPayoutAt = now + FREEDOM_WEEK_MS;
+                    for (let i = 0; i < cyclesPaid; i++) {
+                        addFreedomEvent({
+                            type: 'weekly_reward', shackleId: shackle.id, shackleName: shackle.name,
+                            delta: rewardEach, detail: `Pełne 7 dni bez naruszenia: +${rewardEach} Wolności.`,
+                            campaign: shackle.campaign || 1
+                        }, shackle);
+                    }
+                    addLog(`PROTOKÓŁ WOLNOŚCI: Kajdany „${shackle.name}” — ${cyclesPaid} pełny(e) tydzień/tygodnie, +${rewardPaid} Wolności (${shackle.completedWeeks}/${target}).`, 'success');
+                }
+
+                results.push({
+                    id: shackle.id,
+                    name: shackle.name,
+                    type: shackle.type,
+                    progress: Number(shackle.completedWeeks) || 0,
+                    target,
+                    cyclesPaid,
+                    rewardPaid,
+                    auraBalance: Number(shackle.auraBalance) || 0,
+                    eligible: (Number(shackle.completedWeeks) || 0) >= target
+                });
+            });
+            return results;
+        }
+
+        window.updateFreedomShackleDefaults = function() {
+            const type = document.getElementById('freedom-shackle-type').value;
+            const config = FREEDOM_TYPE_CONFIG[type] || FREEDOM_TYPE_CONFIG.main;
+            document.getElementById('freedom-shackle-weeks').value = config.defaultWeeks;
+            document.getElementById('freedom-shackle-release-bonus').value = Math.ceil(config.reward / 2);
+        };
+
+        window.addFreedomShackle = function() {
+            if (!state.freedom) state.freedom = createDefaultFreedomState();
+            const name = document.getElementById('freedom-shackle-name').value.trim();
+            const rule = document.getElementById('freedom-shackle-rule').value.trim();
+            const type = document.getElementById('freedom-shackle-type').value;
+            const config = FREEDOM_TYPE_CONFIG[type];
+            const weeks = Number(document.getElementById('freedom-shackle-weeks').value);
+            const releaseBonus = Number(document.getElementById('freedom-shackle-release-bonus').value);
+            if (!name || name.length < 3) return showNotification('Podaj nazwę kajdan (minimum 3 znaki).');
+            if (!rule || rule.length < 8) return showNotification('Opisz konkretną zasadę i zachowanie oznaczające naruszenie (minimum 8 znaków).');
+            if (!config) return showNotification('Nieprawidłowa waga kajdan.');
+            if (!Number.isInteger(weeks) || weeks < 4 || weeks > 260) return showNotification('Czas uwolnienia musi wynosić od 4 do 260 pełnych tygodni.');
+            if (!Number.isInteger(releaseBonus) || releaseBonus < 0 || releaseBonus > 50) return showNotification('Bonus za uwolnienie musi wynosić od 0 do 50 AURY.');
+            const active = state.freedom.shackles.filter(item => item.status === 'active');
+            const normalizeShackleText = value => String(value || '').toLocaleLowerCase('pl').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+            const nameKey = normalizeShackleText(name);
+            const ruleKey = normalizeShackleText(rule);
+            const duplicate = state.freedom.shackles.find(item => {
+                const oldNameKey = normalizeShackleText(item.name);
+                const oldRuleKey = normalizeShackleText(item.rule);
+                return oldNameKey === nameKey || (ruleKey.length >= 12 && oldRuleKey === ruleKey);
+            });
+            if (duplicate) {
+                if (duplicate.status === 'released') return showNotification('Te kajdany są w archiwum. Użyj opcji „Przywróć”, aby wznowić tę samą historię bez ponownego bonusu.');
+                return showNotification('Kajdany o takiej nazwie już istnieją. Nie można dodać duplikatu.');
+            }
+            if (type === 'main' && active.some(item => item.type === 'main')) return showNotification('Może istnieć tylko jeden aktywny GŁÓWNY zły nawyk.');
+            const activeCountByType = active.reduce((counts, item) => { counts[item.type] = (counts[item.type] || 0) + 1; return counts; }, {});
+            const activeTypeLimits = { main: 1, important: 3, side: 5 };
+            if ((activeCountByType[type] || 0) >= activeTypeLimits[type]) return showNotification(`Limit aktywnych kajdan tej wagi wynosi ${activeTypeLimits[type]}. Pokonane kajdany pozostają w archiwum.`);
+            const now = Date.now();
+            const item = {
+                id: `shackle-${now}-${Math.floor(Math.random() * 100000)}`,
+                name, rule, type,
+                weeklyReward: config.reward,
+                targetWeeks: weeks,
+                releaseBonus,
+                status: 'active',
+                createdAt: new Date(now).toISOString(),
+                cycleStartedAt: now,
+                nextPayoutAt: now + FREEDOM_WEEK_MS,
+                completedWeeks: 0,
+                auraBalance: 0,
+                securedAura: 0,
+                releaseBonusClaimed: false,
+                releaseBonusPaid: 0,
+                lastBreachDate: null,
+                campaign: 1,
+                campaignHasPayout: false,
+                events: []
+            };
+            state.freedom.shackles.unshift(item);
+            addFreedomEvent({ type: 'created', shackleId: item.id, shackleName: item.name, delta: 0, detail: `Utworzono kajdany: ${freedomTypeLabel(type)}. Cel uwolnienia: ${weeks} tygodni.` }, item);
+            addLog(`UTWORZONO KAJDANY: „${name}” — ${freedomTypeLabel(type)}, cel ${weeks} tygodni.`, 'info');
+            document.getElementById('freedom-shackle-name').value = '';
+            document.getElementById('freedom-shackle-rule').value = '';
+            saveStateToCloud();
+            render();
+            showNotification(`Utworzono kajdany „${name}”. Pierwsza wypłata po 7 pełnych dniach.`);
+        };
+
+        window.registerFreedomBreach = function(shackleId) {
+            const shackle = (state.freedom?.shackles || []).find(item => item.id === shackleId && item.status === 'active');
+            if (!shackle) return showNotification('Nie znaleziono aktywnych kajdan.');
+            const today = freedomDateKey();
+            if (shackle.lastBreachDate === today) return showNotification('Naruszenie tych kajdan zostało już zapisane dzisiaj. Kolejnego wpisu nie można naliczyć.');
+            const noteInput = document.getElementById(`freedom-breach-note-${shackle.id}`);
+            const reason = noteInput ? noteInput.value.trim() : '';
+            if (reason.length < 5) return showNotification('Opisz krótko naruszenie (minimum 5 znaków), aby zapisać je w dzienniku.');
+            const balance = Math.max(0, Math.floor(Number(shackle.auraBalance) || 0));
+            const penalty = Math.max(balance, 3);
+            const oldProgress = Math.max(0, Number(shackle.completedWeeks) || 0);
+            if (!window.confirm(`Potwierdź naruszenie kajdan „${shackle.name}”.\n\nCofnięcie: ${penalty} AURY.\nPostęp: ${oldProgress}/${shackle.targetWeeks} → 0/${shackle.targetWeeks}.\n\nOperacja zostanie zapisana w dzienniku.`)) return;
+            state.freedom.score = (Number(state.freedom.score) || 0) - penalty;
+            shackle.auraBalance = 0;
+            shackle.completedWeeks = 0;
+            shackle.cycleStartedAt = Date.now();
+            shackle.nextPayoutAt = Date.now() + FREEDOM_WEEK_MS;
+            shackle.lastBreachDate = today;
+            shackle.lastBreachAt = new Date().toISOString();
+            shackle.lastBreachReason = reason;
+            addFreedomEvent({
+                type: 'breach', shackleId: shackle.id, shackleName: shackle.name,
+                delta: -penalty, penalty, lostAuraBalance: balance, oldProgress,
+                detail: reason, campaign: shackle.campaign || 1
+            }, shackle);
+            addLog(`NARUSZENIE KAJDAN: „${shackle.name}”. Kara -${penalty} Wolności; postęp ${oldProgress}/${shackle.targetWeeks} wyzerowany.`, 'danger');
+            if (noteInput) noteInput.value = '';
+            saveStateToCloud();
+            render();
+            showNotification(`Naruszenie zapisane. -${penalty} Wolności. Postęp kajdan wyzerowany.`);
+        };
+
+        window.releaseFreedomShackle = function(shackleId) {
+            const shackle = (state.freedom?.shackles || []).find(item => item.id === shackleId && item.status === 'active');
+            if (!shackle) return showNotification('Nie znaleziono aktywnych kajdan.');
+            if ((Number(shackle.completedWeeks) || 0) < (Number(shackle.targetWeeks) || 0)) return showNotification('Nie osiągnięto jeszcze wymaganego czasu samokontroli.');
+            const bonus = shackle.releaseBonusClaimed ? 0 : Math.max(0, Math.min(50, Math.floor(Number(shackle.releaseBonus) || 0)));
+            const bonusNotice = shackle.releaseBonusClaimed ? 'Bonus za uwolnienie został już wcześniej wykorzystany — teraz wynosi 0.' : `Jednorazowy bonus: +${bonus}.`;
+            if (!window.confirm(`ZDEJMIJ KAJDANY: ${shackle.name}\n\nUkończono ${shackle.completedWeeks}/${shackle.targetWeeks} tygodni.\nZabezpieczona AURA: ${shackle.auraBalance}.\n${bonusNotice}\n\nPo uwolnieniu punkty z tej próby nie będą już zagrożone.`)) return;
+            const secured = Math.max(0, Number(shackle.auraBalance) || 0);
+            state.freedom.score = (Number(state.freedom.score) || 0) + bonus;
+            shackle.securedAura = (Number(shackle.securedAura) || 0) + secured;
+            shackle.auraBalance = 0;
+            shackle.status = 'released';
+            shackle.releasedAt = new Date().toISOString();
+            if (!shackle.releaseBonusClaimed) {
+                shackle.releaseBonusClaimed = true;
+                shackle.releaseBonusPaid = bonus;
+            }
+            addFreedomEvent({ type: 'released', shackleId: shackle.id, shackleName: shackle.name, delta: bonus, securedAura: secured, releaseBonus: bonus, detail: `Kajdany zdjęte po ${shackle.completedWeeks}/${shackle.targetWeeks} tygodniach. Zabezpieczono ${secured} AURY. Bonus tym razem: ${bonus}.` }, shackle);
+            addLog(`KAJDANY ZDJĘTE: „${shackle.name}”. Zabezpieczono ${secured} AURY; jednorazowy bonus +${bonus}.`, 'success');
+            saveStateToCloud();
+            render();
+            showNotification(bonus > 0 ? `Kajdany zdjęte. Bonus +${bonus} AURY przyznany jednorazowo.` : 'Kajdany zdjęte. Wcześniejszy bonus pozostał zachowany; nie przyznano go ponownie.');
+        };
+
+        window.reactivateFreedomShackle = function(shackleId) {
+            const shackle = (state.freedom?.shackles || []).find(item => item.id === shackleId && item.status === 'released');
+            if (!shackle) return showNotification('Nie znaleziono kajdan w archiwum.');
+            if (shackle.type === 'main' && getActiveMainShackle()) return showNotification('Najpierw zdejmij lub zakończ aktualne GŁÓWNE kajdany.');
+            if (!window.confirm(`Przywrócić kajdany „${shackle.name}”?\n\nRozpocznie się nowa próba od 0/${shackle.targetWeeks}. Wcześniej zabezpieczona AURA i wypłacony bonus pozostaną zachowane. Bonus za uwolnienie nie zostanie przyznany ponownie.`)) return;
+            const now = Date.now();
+            shackle.status = 'active';
+            shackle.campaign = (Number(shackle.campaign) || 1) + 1;
+            shackle.campaignHasPayout = false;
+            shackle.completedWeeks = 0;
+            shackle.auraBalance = 0;
+            shackle.cycleStartedAt = now;
+            shackle.nextPayoutAt = now + FREEDOM_WEEK_MS;
+            shackle.lastBreachDate = null;
+            shackle.lastBreachAt = null;
+            shackle.lastBreachReason = '';
+            shackle.reactivatedAt = new Date(now).toISOString();
+            addFreedomEvent({ type: 'reactivated', shackleId: shackle.id, shackleName: shackle.name, delta: 0, detail: `Przywrócono kajdany. Nowa próba ${shackle.campaign}; poprzedni bonus nie będzie powtórzony.` }, shackle);
+            addLog(`PRZYWRÓCONO KAJDANY: „${shackle.name}”. Nowa próba 0/${shackle.targetWeeks}; bez ponownego bonusu za uwolnienie.`, 'info');
+            saveStateToCloud();
+            render();
+            showNotification('Kajdany przywrócone. Poprzednie bonusy pozostały zachowane.');
+        };
+
+        window.saveFreedomShackleSettings = function(shackleId) {
+            const shackle = (state.freedom?.shackles || []).find(item => item.id === shackleId && item.status === 'active');
+            if (!shackle) return showNotification('Nie znaleziono aktywnych kajdan.');
+            const bonusInput = document.getElementById(`freedom-bonus-edit-${shackle.id}`);
+            const weeksInput = document.getElementById(`freedom-weeks-edit-${shackle.id}`);
+            const bonus = Number(bonusInput?.value);
+            if (!Number.isInteger(bonus) || bonus < 0 || bonus > 50) return showNotification('Bonus uwolnienia musi mieścić się w zakresie 0–50 AURY.');
+            if (!shackle.releaseBonusClaimed) shackle.releaseBonus = bonus;
+            if (weeksInput && !weeksInput.disabled) {
+                if (shackle.campaignHasPayout === true) return showNotification('Czas uwolnienia jest zablokowany po pierwszej wypłacie w tej próbie.');
+                const weeks = Number(weeksInput.value);
+                if (!Number.isInteger(weeks) || weeks < 4 || weeks > 260) return showNotification('Czas uwolnienia musi wynosić od 4 do 260 tygodni.');
+                shackle.targetWeeks = weeks;
+            }
+            addFreedomEvent({ type: 'settings', shackleId: shackle.id, shackleName: shackle.name, delta: 0, detail: `Zmieniono ustawienia: czas ${shackle.targetWeeks} tygodni, bonus uwolnienia ${bonus} AURY.` }, shackle);
+            addLog(`ZMIANA USTAWIEŃ KAJDAN: „${shackle.name}” — bonus uwolnienia ${bonus} AURY; cel ${shackle.targetWeeks} tygodni.`, 'info');
+            saveStateToCloud();
+            render();
+            showNotification('Ustawienia kajdan zapisane.');
+        };
+
+        window.addFreedomAct = function() {
+            if (!state.freedom) state.freedom = createDefaultFreedomState();
+            const description = document.getElementById('freedom-act-description').value.trim();
+            const today = freedomDateKey();
+            if (description.length < 20) return showNotification('Opis Aktu Wolności musi zawierać co najmniej 20 znaków.');
+            if ((state.freedom.acts || []).some(act => act.dateKey === today)) return showNotification('Dzisiaj zapisano już jeden Akt Wolności. Limit wynosi jeden dziennie.');
+            const act = { id: `freedom-act-${Date.now()}`, dateKey: today, at: new Date().toISOString(), description, delta: 1 };
+            state.freedom.acts.unshift(act);
+            if (state.freedom.acts.length > 180) state.freedom.acts.length = 180;
+            state.freedom.score = (Number(state.freedom.score) || 0) + 1;
+            addFreedomEvent({ type: 'act', shackleName: 'AKT WOLNOŚCI', delta: 1, detail: description });
+            addLog('AKT WOLNOŚCI: +1. Zapisano samodzielne działanie przeciw impulsowi.', 'success');
+            document.getElementById('freedom-act-description').value = '';
+            saveStateToCloud();
+            render();
+            showNotification('Akt Wolności zapisany: +1. Nie zmienia statusu Głównych Kajdan.');
+        };
+
+        function renderFreedomModule() {
+            if (!state.freedom) state.freedom = createDefaultFreedomState();
+            const activeHost = document.getElementById('freedom-active-shackles');
+            const archiveHost = document.getElementById('freedom-archive');
+            const actsHost = document.getElementById('freedom-acts-history');
+            const eventsHost = document.getElementById('freedom-event-log');
+            if (!activeHost || !archiveHost || !actsHost || !eventsHost) return;
+
+            const shackles = state.freedom.shackles || [];
+            const active = shackles.filter(item => item.status === 'active');
+            const released = shackles.filter(item => item.status === 'released');
+            const main = getActiveMainShackle();
+            const score = Number(state.freedom.score) || 0;
+            const today = freedomDateKey();
+
+            document.getElementById('header-freedom').innerText = score > 0 ? `+${score}` : String(score);
+            document.getElementById('freedom-score').innerText = score > 0 ? `+${score}` : String(score);
+            document.getElementById('freedom-rank').innerText = freedomRank(score);
+            document.getElementById('freedom-active-count').innerText = active.length;
+            document.getElementById('freedom-unlocked-count').innerText = `${released.length} pokonanych`;
+            const mainBroken = !!(main && main.lastBreachAt && (Number(main.completedWeeks) || 0) === 0);
+            const mainStatusText = main
+                ? (main.completedWeeks >= main.targetWeeks ? 'GOTOWE DO UWOLNIENIA' : mainBroken ? 'POWRÓT DO NAWYKU' : main.lastBreachAt ? 'OD BUDOWY' : 'NIEPOKONANE')
+                : (released.some(item => item.type === 'main') ? 'GŁÓWNE ZDJĘTE' : 'NIEUSTAWIONE');
+            document.getElementById('freedom-main-status').innerText = mainStatusText;
+            document.getElementById('freedom-main-status').className = `text-sm font-bold font-tech ${mainBroken ? 'text-rose-300' : main && main.completedWeeks < main.targetWeeks ? 'text-amber-300' : 'text-emerald-300'}`;
+            document.getElementById('freedom-main-progress').innerText = main ? `${main.completedWeeks}/${main.targetWeeks} tygodni · ${getShackleElapsedDays(main)} dni od początku próby` : 'Dodaj główny zły nawyk';
+            document.getElementById('freedom-recovery-panel').classList.toggle('hidden', score > -30 && !mainBroken);
+
+            activeHost.innerHTML = active.length ? active.map(shackle => {
+                const target = Number(shackle.targetWeeks) || 13;
+                const progress = Math.min(target, Number(shackle.completedWeeks) || 0);
+                const balance = Number(shackle.auraBalance) || 0;
+                const eligible = progress >= target;
+                const nextAt = Number(shackle.nextPayoutAt) || (Date.parse(shackle.createdAt) + FREEDOM_WEEK_MS);
+                const daysToReward = Math.max(0, Math.ceil((nextAt - Date.now()) / (24 * 60 * 60 * 1000)));
+                const pct = Math.max(0, Math.min(100, Math.round((progress / target) * 100)));
+                const breachedToday = shackle.lastBreachDate === today;
+                const canEditWeeks = shackle.releaseBonusClaimed !== true && shackle.campaignHasPayout !== true && progress === 0 && balance === 0;
+                const weeklyReward = FREEDOM_TYPE_CONFIG[shackle.type]?.reward || 3;
+                return `
+                    <div class="p-3 rounded border ${shackle.type === 'main' ? 'border-rose-500/40 bg-rose-950/10' : 'border-edge bg-obsidian/70'} space-y-2.5">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
+                            <div class="min-w-0">
+                                <div class="text-[10px] font-tech ${shackle.type === 'main' ? 'text-rose-300' : 'text-violet-300'} font-bold">${escapeFreedomHtml(freedomTypeLabel(shackle.type))}</div>
+                                <div class="text-sm font-semibold text-slate-100 break-words">${escapeFreedomHtml(shackle.name)}</div>
+                                <div class="text-[10px] text-slate-400 mt-1 break-words">${escapeFreedomHtml(shackle.rule)}</div>
+                            </div>
+                            <span class="text-[10px] font-tech px-2 py-1 rounded border ${eligible ? 'border-emerald-500/40 text-emerald-300 bg-emerald-950/20' : 'border-edge text-slate-400'} shrink-0">${eligible ? 'WARUNEK SPEŁNIONY' : 'W TOKU'}</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px] font-tech">
+                            <div class="bg-panel/80 rounded p-2"><div class="text-slate-500">POSTĘP</div><div class="text-slate-100 font-bold text-sm">${progress}/${target}</div></div>
+                            <div class="bg-panel/80 rounded p-2"><div class="text-slate-500">PASSA</div><div class="text-slate-100 font-bold text-sm">${getShackleElapsedDays(shackle)} dni</div></div>
+                            <div class="bg-panel/80 rounded p-2"><div class="text-slate-500">SALDO KAJDAN</div><div class="text-violet-300 font-bold text-sm">+${balance}</div></div>
+                            <div class="bg-panel/80 rounded p-2"><div class="text-slate-500">STAWKA</div><div class="text-emerald-300 font-bold text-sm">+${weeklyReward}/7 dni</div></div>
+                        </div>
+                        <div class="w-full bg-panel rounded-full h-2 overflow-hidden"><div class="h-2 rounded-full bg-violet-500" style="width:${pct}%"></div></div>
+                        <div class="flex flex-wrap justify-between gap-1 text-[10px] font-tech text-slate-500">
+                            <span>${eligible ? 'Można zdjąć kajdany.' : `Następna wypłata: ${daysToReward === 0 ? 'do rozliczenia przy zamknięciu tygodnia' : `za ${daysToReward} dni`}`}</span>
+                            <span>Do cofnięcia przy naruszeniu: ${Math.max(balance, 3)} AURY</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <div class="flex-1">
+                                <input id="freedom-breach-note-${shackle.id}" maxlength="300" type="text" placeholder="Opis naruszenia (wymagany przy złamaniu)" class="w-full bg-panel border border-rose-500/20 rounded px-2.5 py-2 text-[10px] font-tech text-slate-200">
+                            </div>
+                            <button type="button" onclick="playAudioClick(); window.registerFreedomBreach('${shackle.id}')" ${breachedToday ? 'disabled' : ''} class="px-3 py-2 rounded border ${breachedToday ? 'border-slate-700 text-slate-600 cursor-not-allowed' : 'border-rose-500/40 bg-rose-950/20 hover:bg-rose-900/30 text-rose-300'} text-[10px] font-tech">${breachedToday ? 'NARUSZENIE ZAPISANE DZIŚ' : 'ZGŁOŚ NARUSZENIE'}</button>
+                            ${eligible ? `<button type="button" onclick="playAudioClick(); window.releaseFreedomShackle('${shackle.id}')" class="px-3 py-2 rounded border border-emerald-500/40 bg-emerald-950/20 hover:bg-emerald-900/30 text-emerald-300 text-[10px] font-tech font-bold">ZDEJMIJ KAJDANY</button>` : ''}
+                        </div>
+                        <details class="border-t border-edge pt-2">
+                            <summary class="cursor-pointer text-[10px] text-slate-400 font-tech">EDYTUJ CZAS UWOLNIENIA / BONUS</summary>
+                            <div class="grid grid-cols-2 gap-2 mt-2">
+                                <div>
+                                    <label class="block text-[9px] text-slate-500 font-tech mb-1">WYMAGANE TYGODNIE</label>
+                                    <input id="freedom-weeks-edit-${shackle.id}" type="number" min="4" max="260" step="1" value="${target}" ${canEditWeeks ? '' : 'disabled'} class="w-full bg-panel border border-edge rounded px-2 py-1.5 text-[10px] font-tech ${canEditWeeks ? 'text-slate-200' : 'text-slate-600'}">
+                                </div>
+                                <div>
+                                    <label class="block text-[9px] text-slate-500 font-tech mb-1">BONUS ZA UWOLNIENIE (0–50)</label>
+                                    <input id="freedom-bonus-edit-${shackle.id}" type="number" min="0" max="50" step="1" value="${Number(shackle.releaseBonus) || 0}" ${shackle.releaseBonusClaimed ? 'disabled' : ''} class="w-full bg-panel border border-edge rounded px-2 py-1.5 text-[10px] font-tech text-violet-200">
+                                </div>
+                            </div>
+                            ${canEditWeeks ? '' : `<div class="text-[9px] text-amber-300 font-tech mt-1">Czas jest zablokowany po pierwszej wypłacie, aby nie skracać drogi do uwolnienia. ${shackle.releaseBonusClaimed ? 'Bonus został już wykorzystany.' : 'Bonus nadal można zmienić.'}</div>`}
+                            ${shackle.releaseBonusClaimed ? '<div class="text-[9px] text-slate-500 font-tech mt-1">Bonus za uwolnienie został już wykorzystany i nie może zostać wypłacony ponownie.</div>' : ''}
+                            <button type="button" onclick="playAudioClick(); window.saveFreedomShackleSettings('${shackle.id}')" class="mt-2 px-3 py-1.5 rounded border border-violet-500/30 bg-violet-950/20 text-violet-200 text-[10px] font-tech">ZAPISZ USTAWIENIA</button>
+                        </details>
+                    </div>
+                `;
+            }).join('') : '<div class="text-[11px] text-slate-500 font-tech p-3 rounded border border-edge bg-obsidian/50">Brak aktywnych kajdan. Dodaj główny zły nawyk i kolejne zobowiązania.</div>';
+
+            archiveHost.innerHTML = released.length ? released.map(shackle => `
+                <div class="p-2.5 rounded border border-emerald-500/20 bg-emerald-950/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="text-[10px] text-emerald-300 font-tech font-bold">POKONANE · ${escapeFreedomHtml(freedomTypeLabel(shackle.type))}</div>
+                        <div class="text-xs text-slate-100 font-semibold">${escapeFreedomHtml(shackle.name)}</div>
+                        <div class="text-[10px] text-slate-500 font-tech">Zabezpieczona AURA: ${Number(shackle.securedAura) || 0} · Bonus wypłacony: ${Number(shackle.releaseBonusPaid) || 0} · Uwolniono: ${shackle.releasedAt ? new Date(shackle.releasedAt).toLocaleDateString('pl-PL') : '—'}</div>
+                    </div>
+                    <button type="button" onclick="playAudioClick(); window.reactivateFreedomShackle('${shackle.id}')" class="shrink-0 px-3 py-2 rounded border border-sky-500/30 bg-sky-950/20 text-sky-200 text-[10px] font-tech">PRZYWRÓĆ KAJDANY</button>
+                </div>
+            `).join('') : '<div class="text-[10px] text-slate-500 font-tech">Archiwum jest puste. Pokonane kajdany pojawią się tutaj.</div>';
+
+            const acts = state.freedom.acts || [];
+            const alreadyActedToday = acts.some(act => act.dateKey === today);
+            const actButton = document.querySelector('#freedom-module button[onclick*="addFreedomAct"]');
+            if (actButton) {
+                actButton.disabled = alreadyActedToday;
+                actButton.className = alreadyActedToday
+                    ? 'bg-slate-800 text-slate-500 border border-slate-700 rounded px-3 py-2 text-[11px] font-tech cursor-not-allowed'
+                    : 'bg-sky-500/10 hover:bg-sky-500/20 text-sky-200 border border-sky-500/30 rounded px-3 py-2 text-[11px] font-tech';
+                actButton.innerText = alreadyActedToday ? 'AKT WOLNOŚCI ZAPISANY DZISIAJ' : 'ZAPISZ AKT WOLNOŚCI (+1)';
+            }
+            actsHost.innerHTML = acts.slice(0, 5).map(act => `<div class="text-[10px] text-slate-400 font-tech border-t border-edge/70 pt-1"><span class="text-sky-300">${act.at ? new Date(act.at).toLocaleDateString('pl-PL') : ''}</span> · +1 · ${escapeFreedomHtml(act.description)}</div>`).join('') || '<div class="text-[10px] text-slate-600 font-tech">Brak zapisanych Aktów Wolności.</div>';
+
+            const events = state.freedom.events || [];
+            eventsHost.innerHTML = events.slice(0, 20).map(event => {
+                const delta = Number(event.delta) || 0;
+                const deltaText = delta > 0 ? `+${delta}` : String(delta);
+                const deltaClass = delta > 0 ? 'text-emerald-300' : delta < 0 ? 'text-rose-300' : 'text-slate-500';
+                const typeLabel = event.type === 'breach' ? 'NARUSZENIE' : event.type === 'weekly_reward' ? 'WYPLATA TYGODNIOWA' : event.type === 'released' ? 'UWOLNIENIE' : event.type === 'reactivated' ? 'PRZYWRÓCENIE' : event.type === 'act' ? 'AKT WOLNOŚCI' : event.type === 'created' ? 'UTWORZENIE' : 'ZMIANA';
+                return `<div class="text-[10px] font-tech border-b border-edge/60 pb-1"><span class="text-slate-600">${event.at ? new Date(event.at).toLocaleString('pl-PL') : ''}</span> <span class="text-violet-300">${typeLabel}</span> <span class="text-slate-300">${escapeFreedomHtml(event.shackleName || '')}</span> <strong class="${deltaClass}">${deltaText}</strong><div class="text-slate-500">${escapeFreedomHtml(event.detail || '')}</div></div>`;
+            }).join('') || '<div class="text-[10px] text-slate-600 font-tech">Brak zdarzeń.</div>';
+        }
 
         function cleanId(raw) { return raw.trim().toLowerCase().replace(/[^a-z0-9-_]/g, ''); }
 
@@ -1485,6 +2038,7 @@
                         ...cloudData,
                         coins: cloudData.coins || 0,
                         pendingCoins: { sila: 0, intelekt: 0, wola: 0, finanse: 0, ...(cloudData.pendingCoins || {}) },
+                        freedom: normalizeFreedomState(cloudData.freedom),
                         advantagePoints: cloudData.advantagePoints !== undefined ? cloudData.advantagePoints : 100,
                         rivals: cloudData.rivals || rankingRivals,
                         daysCompleted: cloudData.daysCompleted || 0,
@@ -1537,6 +2091,7 @@
                     state = {
                         xp: 0, totalXp: 0, level: 1, coins: 0,
                         pendingCoins: { sila: 0, intelekt: 0, wola: 0, finanse: 0 },
+                        freedom: createDefaultFreedomState(),
                         advantagePoints: 100,
                         rivals: JSON.parse(JSON.stringify(rankingRivals)),
                         daysCompleted: 0, perfectDays: 0,
@@ -1788,6 +2343,7 @@
             renderPerfectDayModule();
             renderShop();
             renderTitlesList();
+            renderFreedomModule();
 
             document.getElementById('system-logs').innerHTML = state.logs.map(log => {
                 let colorClass = 'text-slate-300';
@@ -2572,6 +3128,10 @@
             }
             state.lastWeeklyAudit = { ...weeklyAudit, threshold: 12, consequenceTriggered, triggeredPenalty: triggeredPenalty ? { ...triggeredPenalty } : null, closedAt: new Date().toISOString() };
 
+            // Protokół Wolności rozlicza wyłącznie pełne, kolejne okresy 7-dniowe.
+            // Kliknięcie "Nowy Tydzień" przed upływem pełnych 7 dni nie przyznaje AURY.
+            const freedomSettlement = settleFreedomWeek(Date.now());
+
             // Rozliczenie każdego skarbca osobno:
             // - kategorie z celem tygodniowym: 100% salda + premia przy realizacji wszystkich celów;
             // - przy niezaliczeniu celu: połowa salda pozostaje zamrożona w skarbcu (zaokrąglenie w górę);
@@ -2680,6 +3240,22 @@
                     </div>
                 `;
             }).join('');
+            const freedomRowsHtml = freedomSettlement.length ? freedomSettlement.map(item => {
+                const result = item.cyclesPaid > 0
+                    ? `<span class="text-emerald-300 font-bold">+${item.rewardPaid} WOLNOŚCI</span>`
+                    : item.eligible ? '<span class="text-violet-300 font-bold">GOTOWE DO UWOLNIENIA</span>' : '<span class="text-slate-500">Brak pełnego okresu do wypłaty</span>';
+                return `<div class="p-2 rounded border border-violet-500/20 bg-violet-950/10 flex justify-between items-center gap-2"><div><div class="text-slate-100 font-semibold">${escapeFreedomHtml(item.name)}</div><div class="text-[10px] text-slate-500">${item.progress}/${item.target} tygodni · saldo zagrożone: ${item.auraBalance} AURY</div></div><div class="text-right text-[10px]">${result}</div></div>`;
+            }).join('') : '<div class="text-[10px] text-slate-500">Brak aktywnych kajdan do rozliczenia.</div>';
+            const totalFreedomPaid = freedomSettlement.reduce((sum, item) => sum + item.rewardPaid, 0);
+            const freedomSummaryHtml = `
+                <div class="p-3 rounded border border-violet-500/40 bg-violet-950/15 space-y-2">
+                    <div class="text-violet-200 font-bold">⛓ ROZLICZENIE PROTOKOŁU WOLNOŚCI</div>
+                    <div class="text-[10px] text-slate-400">Naliczane są tylko pełne okresy 7 dni od utworzenia lub ostatniego naruszenia. Każde naruszenie zeruje postęp konkretnego kajdana.</div>
+                    ${freedomRowsHtml}
+                    <div class="border-t border-violet-500/20 pt-2 flex justify-between"><span class="text-slate-300">ŁĄCZNIE PRZYZNANO</span><strong class="text-violet-200">+${totalFreedomPaid} WOLNOŚCI</strong></div>
+                    <div class="text-[10px] text-slate-500">Bieżący wynik Wolności: ${Number(state.freedom?.score) || 0} · Ranga: ${freedomRank(state.freedom?.score || 0)}</div>
+                </div>
+            `;
             const weeklyAuditHtml = `
                 <div class="p-3 rounded border ${consequenceTriggered ? 'border-rose-500/50 bg-rose-950/20' : 'border-emerald-500/30 bg-emerald-950/10'} space-y-2">
                     <div class="font-bold ${consequenceTriggered ? 'text-rose-300' : 'text-emerald-300'}">AUDYT TYGODNIA: ${weeklyAudit.totalMissed}/${weeklyAudit.totalExpected} POMINIĘĆ</div>
@@ -2699,6 +3275,7 @@
                     </div>
                 </div>
                 ${bossSummaryHtml}
+                ${freedomSummaryHtml}
                 ${weeklyAuditHtml}
             `;
 
@@ -2867,6 +3444,7 @@
             state = {
                 xp: 0, totalXp: 0, level: 1, coins: 0,
                 pendingCoins: { sila: 0, intelekt: 0, wola: 0, finanse: 0 },
+                freedom: createDefaultFreedomState(),
                 advantagePoints: 100,
                 rivals: JSON.parse(JSON.stringify(rankingRivals)),
                 daysCompleted: 0, perfectDays: 0,
