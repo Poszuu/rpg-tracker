@@ -711,7 +711,7 @@
                     <span id="shop-balance" class="text-xs font-tech text-amber-300 font-bold bg-obsidian px-2.5 py-1 rounded border border-amber-500/30">0 ₵</span>
                 </div>
                 <p id="shop-payout-explanation" class="text-[11px] font-tech text-slate-400 leading-relaxed">
-                    Monety są rozliczane przy resecie tygodnia. W kategoriach z zadaniem tygodniowym pełna wypłata wymaga realizacji celu; w przeciwnym razie połowa salda pozostaje w skarbcu (zaokrąglenie w górę). Wola wymaga 7/7 dni bez naruszenia aktywnych Głównych Kajdan.
+                    Monety są rozliczane przy resecie tygodnia. Po osiągnięciu celu (np. 3/3 lub 7/7) wypłacane jest całe saldo i premia. Przy niepełnym celu połowa salda trafia do portfela, a połowa pozostaje zamrożona w skarbcu (zaokrąglenie zamrożonej części w górę). Wola wymaga 7/7 dni bez naruszenia aktywnych Głównych Kajdan.
                 </p>
 
                 <div id="shop-items" class="space-y-2 text-xs font-tech"></div>
@@ -1216,6 +1216,77 @@
             { text: "Napisz podsumowanie swoich postępów z ostatnich 7 dni", xp: 2 },
             { text: "Zrób 20 minut treningu core / brzucha", xp: 3 },
             { text: "Unikaj kofeiny po godzinie 14:00 dla maksymalnej jakości snu", xp: 2 }
+,
+            { text: "Dokończ jedną odkładaną sprawę, która zajmie maksymalnie 15 minut", xp: 3 },
+            { text: "Zapisz z pamięci 10 najważniejszych informacji poznanych w ostatnich dniach", xp: 3 },
+            { text: "Rozwiąż 3 zadania logiczne bez korzystania z podpowiedzi", xp: 3 },
+            { text: "Przez 20 minut ćwicz jedną umiejętność, którą rozwijasz poza szkołą", xp: 3 },
+            { text: "Napisz po obcemu 8 pełnych zdań i samodzielnie popraw błędy", xp: 4 },
+            { text: "Powtórz 15 wcześniej poznanych słów obcego języka bez zaglądania do notatek", xp: 3 },
+            { text: "Przygotuj 5 fiszek z materiału, którego jeszcze nie opanowałeś", xp: 3 },
+            { text: "Przez 15 minut rozwiązuj zadania z jednego trudnego zagadnienia", xp: 3 },
+            { text: "Przeczytaj jeden tekst popularnonaukowy i zapisz 3 wnioski", xp: 3 },
+            { text: "Wyjaśnij na głos przez 5 minut jedno zagadnienie, którego się uczysz", xp: 3 },
+            { text: "Przećwicz na instrumencie jeden fragment, który sprawia Ci trudność", xp: 3 },
+            { text: "Poświęć 20 minut na świadome ćwiczenie techniki, a nie samo odtwarzanie", xp: 3 },
+            { text: "Wykonaj 3 krótkie partie szachowe lub 5 zadań taktycznych", xp: 3 },
+            { text: "Zrób porządek w jednym wybranym folderze i nadaj plikom czytelne nazwy", xp: 2 },
+            { text: "Usuń z telefonu 10 niepotrzebnych zdjęć, plików lub zrzutów ekranu", xp: 2 },
+            { text: "Uporządkuj jedną szufladę lub półkę przez minimum 15 minut", xp: 2 },
+            { text: "Umyj i uporządkuj sprzęt, którego używasz codziennie", xp: 2 },
+            { text: "Przygotuj stanowisko pracy tak, aby jutro można było od razu zacząć", xp: 2 },
+            { text: "Oddziel 5 rzeczy, których nie używasz, i zdecyduj, co z nimi zrobić", xp: 2 },
+            { text: "Zrób kopię zapasową jednego ważnego folderu lub dokumentu", xp: 2 },
+            { text: "Przejrzyj dzisiejsze wydatki i zapisz ich łączną kwotę", xp: 3 },
+            { text: "Przez cały dzień nie kupuj niczego pod wpływem impulsu", xp: 3 },
+            { text: "Porównaj ceny jednej rzeczy, którą planujesz kupić, zanim podejmiesz decyzję", xp: 2 },
+            { text: "Przez 20 minut pracuj nad konkretnym pomysłem na dodatkowy dochód", xp: 4 },
+            { text: "Zapisz jeden realny sposób ograniczenia zbędnego wydatku", xp: 2 },
+            { text: "Ustal limit wydatków na najbliższe 3 dni i zapisz go", xp: 2 },
+            { text: "Przejrzyj jedną ofertę pracy lub zlecenia i wypisz wymagane umiejętności", xp: 3 },
+            { text: "Przez 25 minut rozwijaj projekt, który może mieć wartość finansową", xp: 4 },
+            { text: "Zrób listę 3 rzeczy, które możesz sprzedać, naprawić lub wykorzystać ponownie", xp: 2 },
+            { text: "Wyłącz niepotrzebne powiadomienia z co najmniej 3 aplikacji", xp: 2 },
+            { text: "Odłóż telefon poza zasięg ręki na jeden pełny blok pracy trwający 60 minut", xp: 4 },
+            { text: "Nie otwieraj krótkich filmów ani rolek przez cały dzień", xp: 4 },
+            { text: "Zacznij najtrudniejsze zaplanowane zadanie przed zajęciem się drobiazgami", xp: 4 },
+            { text: "Pracuj przez 25 minut nad jednym zadaniem bez sprawdzania godziny", xp: 3 },
+            { text: "Zakończ dzień z przygotowaną listą maksymalnie 3 priorytetów na jutro", xp: 2 },
+            { text: "Zrób 10-minutowy spacer po jednym z głównych posiłków", xp: 2 },
+            { text: "Spędź 15 minut na zewnątrz w świetle dziennym", xp: 2 },
+            { text: "Wykonaj 3 spokojne serie wspięć na palce po 12 powtórzeń", xp: 2 },
+            { text: "Wykonaj 3 serie po 8 kontrolowanych wykroków na każdą nogę", xp: 3 },
+            { text: "Zrób 3 serie po 10 pompek w wariancie dopasowanym do swoich możliwości", xp: 3 },
+            { text: "Wykonaj 3 serie po 10 kontrolowanych przysiadów z masą ciała", xp: 2 },
+            { text: "Przećwicz przez 10 minut równowagę i kontrolę ustawienia ciała", xp: 2 },
+            { text: "Przeznacz 10 minut na spokojną mobilizację barków", xp: 2 },
+            { text: "Wykonaj 3 krótkie serie ćwiczeń stabilizacji tułowia z dobrą techniką", xp: 3 },
+            { text: "Zrób spokojny marsz przez 20 minut bez mierzenia tempa", xp: 2 },
+            { text: "Poświęć 15 minut na technikę ruchu, którą zwykle pomijasz na treningu", xp: 3 },
+            { text: "Przygotuj wodę i potrzebne rzeczy na kolejny trening", xp: 2 },
+            { text: "Zjedz jeden posiłek bez pośpiechu i bez oglądania czegokolwiek", xp: 2 },
+            { text: "Dodaj warzywo lub owoc do dwóch posiłków w ciągu dnia", xp: 2 },
+            { text: "Przygotuj jeden pełnowartościowy posiłek zamiast wybierać przypadkową przekąskę", xp: 3 },
+            { text: "Zaplanuj z wyprzedzeniem godzinę snu i pobudki na następną dobę", xp: 2 },
+            { text: "Przez ostatnie 30 minut przed snem nie korzystaj z telefonu", xp: 3 },
+            { text: "Zostaw telefon poza łóżkiem na całą noc", xp: 3 },
+            { text: "Po przebudzeniu wstań i wykonaj poranną rutynę bez przeglądania telefonu", xp: 3 },
+            { text: "Przez 10 minut obserwuj oddech w ciszy, bez wymuszania jego rytmu", xp: 2 },
+            { text: "Zrób jedną rzecz, którą odkładasz z powodu lekkiego dyskomfortu", xp: 4 },
+            { text: "Przyznaj się do jednego błędu i zapisz, jak go naprawisz", xp: 4 },
+            { text: "Poproś o konkretną informację zwrotną w sprawie, którą rozwijasz", xp: 3 },
+            { text: "Zrób bezinteresownie jeden konkretny dobry uczynek", xp: 3 },
+            { text: "Przez cały dzień nie przerywaj innym i wysłuchaj ich do końca", xp: 3 },
+            { text: "Oddaj pożyczoną rzecz lub załatw jedną zaległą sprawę wobec innej osoby", xp: 2 },
+            { text: "Przez 20 minut poznawaj temat, którego wcześniej nie rozumiałeś", xp: 3 },
+            { text: "Zapisz 5 pytań, na które chcesz znaleźć rzetelne odpowiedzi", xp: 2 },
+            { text: "Sprawdź wiarygodność jednej informacji, którą ostatnio uznałeś za fakt", xp: 3 },
+            { text: "Przez 15 minut twórz coś własnego: szkic, tekst, projekt lub kompozycję", xp: 3 },
+            { text: "Zrób przegląd tygodniowych celów i usuń jeden niepotrzebny", xp: 2 },
+            { text: "Zamień jeden niejasny cel na konkretne działanie z terminem", xp: 3 },
+            { text: "Przez 20 minut ucz się narzędzia, które może usprawnić Twoją pracę", xp: 3 },
+            { text: "Ukończ mały etap projektu, który można jednoznacznie uznać za zamknięty", xp: 4 },
+            { text: "Przez cały dzień nie odkładaj prostych obowiązków na później", xp: 4 }
         ];
 
         const weeklyConsequencePool = [
@@ -1546,27 +1617,69 @@
             return merged;
         }
 
-        function pickRandomUrgentQuest(excludeIndex = -1) {
-            let idx;
-            do { idx = Math.floor(Math.random() * urgentQuestsPool.length); }
-            while (idx === excludeIndex && urgentQuestsPool.length > 1);
-            return { index: idx, text: urgentQuestsPool[idx].text, xpValue: urgentQuestsPool[idx].xp, status: 'pending' };
+        // Talia bez powtórzeń: każdy wpis z puli pojawia się raz, zanim cykl zacznie się od nowa.
+        // Poprzedni wpis jest zawsze wykluczony także na granicy dwóch cykli.
+        function pickNextPoolIndex(pool, usedIndices = [], excludeIndex = -1) {
+            const validUsed = new Set((Array.isArray(usedIndices) ? usedIndices : [])
+                .map(Number)
+                .filter(index => Number.isInteger(index) && index >= 0 && index < pool.length));
+            if (Number.isInteger(Number(excludeIndex)) && Number(excludeIndex) >= 0 && Number(excludeIndex) < pool.length) {
+                validUsed.add(Number(excludeIndex));
+            }
+
+            let available = pool.map((_, index) => index).filter(index => !validUsed.has(index));
+            if (available.length === 0) {
+                // Wyczerpano całą pulę. Rozpocznij nowy cykl, ale nie powtarzaj ostatniej pozycji.
+                validUsed.clear();
+                if (Number.isInteger(Number(excludeIndex)) && Number(excludeIndex) >= 0 && Number(excludeIndex) < pool.length) {
+                    validUsed.add(Number(excludeIndex));
+                }
+                available = pool.map((_, index) => index).filter(index => !validUsed.has(index));
+            }
+            const index = available[Math.floor(Math.random() * available.length)];
+            validUsed.add(index);
+            return { index, history: Array.from(validUsed) };
         }
 
-        function pickRandomWeeklyBoss(excludeIndex = -1) {
-            let idx;
-            do { idx = Math.floor(Math.random() * weeklyBossesPool.length); }
-            while (idx === excludeIndex && weeklyBossesPool.length > 1);
-            const template = weeklyBossesPool[idx];
+        function pickRandomUrgentQuest(excludeIndex = -1, usedIndices = []) {
+            const picked = pickNextPoolIndex(urgentQuestsPool, usedIndices, excludeIndex);
+            const item = urgentQuestsPool[picked.index];
             return {
-                index: idx,
-                category: template.category,
-                name: template.name,
-                desc: template.desc,
-                defeated: false,
-                progressNote: '',
-                tasks: JSON.parse(JSON.stringify(template.tasks))
+                quest: { index: picked.index, text: item.text, xpValue: item.xp, status: 'pending' },
+                history: picked.history
             };
+        }
+
+        function pickRandomWeeklyBoss(excludeIndex = -1, usedIndices = []) {
+            const picked = pickNextPoolIndex(weeklyBossesPool, usedIndices, excludeIndex);
+            const template = weeklyBossesPool[picked.index];
+            return {
+                boss: {
+                    index: picked.index,
+                    category: template.category,
+                    name: template.name,
+                    desc: template.desc,
+                    defeated: false,
+                    progressNote: '',
+                    tasks: JSON.parse(JSON.stringify(template.tasks))
+                },
+                history: picked.history
+            };
+        }
+
+        function ensureRandomPoolHistories() {
+            if (!Array.isArray(state.urgentQuestHistory)) state.urgentQuestHistory = [];
+            if (!Array.isArray(state.weeklyBossHistory)) state.weeklyBossHistory = [];
+            const urgentIndex = Number(state.urgentQuest?.index);
+            const bossIndex = Number(state.weeklyBoss?.index);
+            if (Number.isInteger(urgentIndex) && urgentIndex >= 0 && urgentIndex < urgentQuestsPool.length && !state.urgentQuestHistory.includes(urgentIndex)) {
+                state.urgentQuestHistory.push(urgentIndex);
+            }
+            if (Number.isInteger(bossIndex) && bossIndex >= 0 && bossIndex < weeklyBossesPool.length && !state.weeklyBossHistory.includes(bossIndex)) {
+                state.weeklyBossHistory.push(bossIndex);
+            }
+            state.urgentQuestHistory = [...new Set(state.urgentQuestHistory.map(Number).filter(i => Number.isInteger(i) && i >= 0 && i < urgentQuestsPool.length))];
+            state.weeklyBossHistory = [...new Set(state.weeklyBossHistory.map(Number).filter(i => Number.isInteger(i) && i >= 0 && i < weeklyBossesPool.length))];
         }
 
         let state = {
@@ -1579,9 +1692,12 @@
             lastEndDayDate: null,
             weekResetLocked: false,
             weeklySessionDepositsMigrated: true,
+            weeklySessionDepositLedger: [],
             habits: JSON.parse(JSON.stringify(initialHabits)),
-            weeklyBoss: pickRandomWeeklyBoss(),
-            urgentQuest: pickRandomUrgentQuest(),
+            weeklyBoss: null,
+            weeklyBossHistory: [],
+            urgentQuest: null,
+            urgentQuestHistory: [],
             hardcoreHabit: null,
             categoryStreaks: { sila: 0, intelekt: 0, wola: 0, finanse: 0 },
             lastReport: null,
@@ -1593,6 +1709,13 @@
             lastWeeklyAudit: null,
             logs: []
         };
+        const initialBossPick = pickRandomWeeklyBoss();
+        const initialUrgentPick = pickRandomUrgentQuest();
+        state.weeklyBoss = initialBossPick.boss;
+        state.weeklyBossHistory = initialBossPick.history;
+        state.urgentQuest = initialUrgentPick.quest;
+        state.urgentQuestHistory = initialUrgentPick.history;
+        ensureRandomPoolHistories();
 
         const FREEDOM_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
         const FREEDOM_TYPE_CONFIG = {
@@ -1710,8 +1833,8 @@
             const shopExplanation = document.getElementById('shop-payout-explanation');
             if (shopExplanation) {
                 shopExplanation.innerText = main
-                    ? 'Monety są rozliczane przy resecie tygodnia. W kategoriach z zadaniem tygodniowym pełna wypłata wymaga realizacji celu; w przeciwnym razie połowa salda pozostaje w skarbcu (zaokrąglenie w górę). Wola wymaga 7/7 kolejnych dni bez naruszenia Głównych Kajdan.'
-                    : 'Monety są rozliczane przy resecie tygodnia. W kategoriach z zadaniem tygodniowym pełna wypłata wymaga realizacji celu; w przeciwnym razie połowa salda pozostaje w skarbcu (zaokrąglenie w górę). Bez aktywnych Głównych Kajdan Wola nie ma dodatkowego warunku tygodniowego.';
+                    ? 'Monety są rozliczane przy resecie tygodnia. Po osiągnięciu celu (np. 3/3 lub 7/7) wypłacane jest całe saldo i premia. Przy niepełnym celu połowa salda trafia do portfela, a połowa pozostaje zamrożona w skarbcu (zaokrąglenie zamrożonej części w górę). Wola wymaga 7/7 kolejnych dni bez naruszenia Głównych Kajdan.'
+                    : 'Monety są rozliczane przy resecie tygodnia. Po osiągnięciu celu (np. 3/3) wypłacane jest całe saldo i premia. Przy niepełnym celu połowa salda trafia do portfela, a połowa pozostaje zamrożona w skarbcu (zaokrąglenie zamrożonej części w górę). Bez aktywnych Głównych Kajdan Wola nie ma dodatkowego warunku tygodniowego.';
             }
             return task;
         }
@@ -2283,9 +2406,18 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                         lastEndDayDate: cloudData.lastEndDayDate || null,
                         weekResetLocked: cloudData.weekResetLocked === true,
                         weeklySessionDepositsMigrated: cloudData.weeklySessionDepositsMigrated === true,
+                        weeklySessionDepositLedger: Array.isArray(cloudData.weeklySessionDepositLedger)
+                            ? cloudData.weeklySessionDepositLedger
+                            : Object.entries(cloudData.habits || {}).flatMap(([catKey, list]) => (Array.isArray(list) ? list : []).flatMap(habit =>
+                                habit.weeklyTarget && Array.isArray(habit.weeklySessionDates)
+                                    ? habit.weeklySessionDates.map(dateKey => getWeeklySessionDepositKey(catKey, habit.id, dateKey))
+                                    : []
+                            )),
                         habits: mergeHabitsWithDefaults(cloudData.habits),
-                        weeklyBoss: cloudData.weeklyBoss || pickRandomWeeklyBoss(),
-                        urgentQuest: cloudData.urgentQuest || pickRandomUrgentQuest(),
+                        weeklyBoss: cloudData.weeklyBoss || pickRandomWeeklyBoss().boss,
+                        weeklyBossHistory: Array.isArray(cloudData.weeklyBossHistory) ? cloudData.weeklyBossHistory : (Number.isInteger(Number(cloudData.weeklyBoss?.index)) ? [Number(cloudData.weeklyBoss.index)] : []),
+                        urgentQuest: cloudData.urgentQuest || pickRandomUrgentQuest().quest,
+                        urgentQuestHistory: Array.isArray(cloudData.urgentQuestHistory) ? cloudData.urgentQuestHistory : (Number.isInteger(Number(cloudData.urgentQuest?.index)) ? [Number(cloudData.urgentQuest.index)] : []),
                         hardcoreHabit: cloudData.hardcoreHabit !== undefined ? cloudData.hardcoreHabit : null,
                         categoryStreaks: { sila: 0, intelekt: 0, wola: 0, finanse: 0, ...(cloudData.categoryStreaks || {}) },
                         lastReport: cloudData.lastReport || null,
@@ -2299,6 +2431,7 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                     };
                     delete state.analyticalJournal;
                     delete state.dailyNotesHistory;
+                    ensureRandomPoolHistories();
                     isRemoteUpdate = false;
 
                     if (!state.weeklySessionDepositsMigrated) {
@@ -2337,9 +2470,12 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                         lastEndDayDate: null,
                         weekResetLocked: false,
                         weeklySessionDepositsMigrated: true,
+                        weeklySessionDepositLedger: [],
                         habits: JSON.parse(JSON.stringify(initialHabits)),
-                        weeklyBoss: pickRandomWeeklyBoss(),
-                        urgentQuest: pickRandomUrgentQuest(),
+                        weeklyBoss: null,
+                        weeklyBossHistory: [],
+                        urgentQuest: null,
+                        urgentQuestHistory: [],
                         hardcoreHabit: null,
                         categoryStreaks: { sila: 0, intelekt: 0, wola: 0, finanse: 0 },
                         lastReport: null,
@@ -2351,6 +2487,13 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                         lastWeeklyAudit: null,
                         logs: []
                     };
+                    const newBossPick = pickRandomWeeklyBoss();
+                    const newUrgentPick = pickRandomUrgentQuest();
+                    state.weeklyBoss = newBossPick.boss;
+                    state.weeklyBossHistory = newBossPick.history;
+                    state.urgentQuest = newUrgentPick.quest;
+                    state.urgentQuestHistory = newUrgentPick.history;
+                    ensureRandomPoolHistories();
                     addLog(`Zainicjowano profil w chmurze: "${profileId}".`, "info");
                     saveStateToCloud();
                     render();
@@ -2507,6 +2650,10 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                 return Math.max(0, Number(habit.weeklyCoinDeposit) || 0);
             }
             return Math.max(0, (Number(habit.xpValue) || 0) * 2);
+        }
+
+        function getWeeklySessionDepositKey(catKey, habitId, dateKey) {
+            return `${catKey}::${habitId}::${dateKey}`;
         }
 
         function getDailyTaskCounts() {
@@ -3077,7 +3224,7 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
                                 <span>${habit.name}</span>
                                 <span class="ml-2 px-2 py-0.5 text-[10px] font-tech rounded border ${weeklyComplete ? 'text-emerald-300 border-emerald-500/40 bg-emerald-950/40' : 'text-sky-300 border-sky-500/30 bg-sky-950/30'}">TYDZIEŃ: ${doneCount}/${targetCount} ${weeklyComplete ? '✓ CEL OSIĄGNIĘTY' : ''}</span>
                             </div>
-                            <div class="text-[10px] font-tech text-slate-500 mt-1">+${habit.xpValue} XP i +${getWeeklyCoinDeposit(habit)} ₵ za każdą sesję. Jedno zaliczenie dziennie; cel i pucharki rozliczane przy „Nowy Tydzień”.</div>
+                            <div class="text-[10px] font-tech text-slate-500 mt-1">+${habit.xpValue} XP za sesję; +${getWeeklyCoinDeposit(habit)} ₵ trafia do skarbca przy End of Day. Jedno zaliczenie dziennie; wypłata i pucharki przy „Nowy Tydzień”.</div>
                             <div class="text-[10px] font-tech mt-1 ${doneToday ? 'text-emerald-300' : 'text-slate-600'}">${doneToday ? 'Dzisiejsza sesja została zaliczona — możesz ją cofnąć.' : 'Dzisiejsza sesja nie została jeszcze zaliczona.'}</div>
                         </div>
                         <div class="flex items-center gap-2 font-tech text-[10px] shrink-0">
@@ -3143,9 +3290,8 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
             habit.status = 'done';
             state.weekResetLocked = false;
             const deposit = getWeeklyCoinDeposit(habit);
-            state.pendingCoins[catKey] = (Number(state.pendingCoins?.[catKey]) || 0) + deposit;
             adjustXP(Number(habit.xpValue) || 0);
-            addLog(`ZALICZONO SESJĘ TYGODNIOWĄ: „${habit.name}” (${habit.weeklyDone}/${target}), +${Number(habit.xpValue) || 0} XP i +${deposit} ₵ do skarbca.`, 'success');
+            addLog(`ZALICZONO SESJĘ TYGODNIOWĄ: „${habit.name}” (${habit.weeklyDone}/${target}), +${Number(habit.xpValue) || 0} XP. Depozyt +${deposit} ₵ zostanie dodany do skarbca przy End of Day.`, 'success');
             saveStateToCloud();
             render();
         };
@@ -3159,10 +3305,15 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
             habit.weeklySessionDates.splice(index, 1);
             habit.weeklyDone = Math.max(0, (Number(habit.weeklyDone) || 0) - 1);
             habit.status = 'pending';
-            state.pendingCoins[catKey] = Math.max(0, (Number(state.pendingCoins?.[catKey]) || 0) - getWeeklyCoinDeposit(habit));
+            const depositKey = getWeeklySessionDepositKey(catKey, habitId, today);
+            if (!Array.isArray(state.weeklySessionDepositLedger)) state.weeklySessionDepositLedger = [];
+            if (state.weeklySessionDepositLedger.includes(depositKey)) {
+                state.pendingCoins[catKey] = Math.max(0, (Number(state.pendingCoins?.[catKey]) || 0) - getWeeklyCoinDeposit(habit));
+                state.weeklySessionDepositLedger = state.weeklySessionDepositLedger.filter(key => key !== depositKey);
+            }
             adjustXP(-(Number(habit.xpValue) || 0));
             state.weekResetLocked = false;
-            addLog(`COFNIĘTO DZISIEJSZĄ SESJĘ: „${habit.name}” (-${Number(habit.xpValue) || 0} XP i -${getWeeklyCoinDeposit(habit)} ₵; ${habit.weeklyDone}/${habit.weeklyTarget}).`, 'info');
+            addLog(`COFNIĘTO DZISIEJSZĄ SESJĘ: „${habit.name}” (-${Number(habit.xpValue) || 0} XP; anulowano dzisiejszy depozyt, jeśli był już zaksięgowany; ${habit.weeklyDone}/${habit.weeklyTarget}).`, 'info');
             saveStateToCloud();
             render();
         };
@@ -3300,16 +3451,26 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
             const rivalsAheadBefore = state.rivals.filter(r => Number(r.pts) > ptsBefore).length;
             const rankBefore = rivalsAheadBefore + 1;
 
-            // Zadania tygodniowe wpłacają monety od razu po oznaczeniu jako wykonane.
-            // Tutaj tylko uwzględniamy te wpłaty w raporcie dnia — nie dodajemy ich ponownie do skarbca.
-            Object.entries(state.habits).forEach(([catKey, list]) => {
-                const weeklyDepositToday = (list || [])
-                    .filter(h => h.weeklyTarget && h.status === 'done')
-                    .reduce((sum, h) => sum + getWeeklyCoinDeposit(h), 0);
-                if (weeklyDepositToday > 0) {
-                    depositedCoinsToday += weeklyDepositToday;
-                    depositedBreakdown.push(`${catKey.toUpperCase()} +${weeklyDepositToday} ₵ (sesje tygodniowe)`);
-                }
+            // Sesje tygodniowe są deponowane do skarbca dokładnie podczas End of Day.
+            // Daty sesji są źródłem prawdy; ledger chroni przed podwójną wpłatą i obsługuje profile ze starszej wersji.
+            if (!Array.isArray(state.weeklySessionDepositLedger)) state.weeklySessionDepositLedger = [];
+            Object.entries(state.habits || {}).forEach(([catKey, list]) => {
+                const weeklySessionsToday = (list || []).filter(h =>
+                    h.weeklyTarget && !h.linkedToFreedomMain && Array.isArray(h.weeklySessionDates) && h.weeklySessionDates.includes(todayCycleKey)
+                );
+                weeklySessionsToday.forEach(habit => {
+                    const deposit = getWeeklyCoinDeposit(habit);
+                    if (deposit <= 0) return;
+                    const depositKey = getWeeklySessionDepositKey(catKey, habit.id, todayCycleKey);
+                    const alreadyDeposited = state.weeklySessionDepositLedger.includes(depositKey);
+                    if (!alreadyDeposited) {
+                        state.pendingCoins[catKey] = (Number(state.pendingCoins[catKey]) || 0) + deposit;
+                        state.weeklySessionDepositLedger.push(depositKey);
+                    }
+                    // Raport pokazuje wartość sesji także dla starszych profili, gdzie środki trafiły do skarbca wcześniej.
+                    depositedCoinsToday += deposit;
+                    depositedBreakdown.push(`${catKey.toUpperCase()} +${deposit} ₵ (${habit.name}${alreadyDeposited ? ' — wpłata była już zaksięgowana' : ''})`);
+                });
             });
 
             // Symulacja pucharów 99 rywali przy końcu dnia (głównie rosną, ale niewiele więcej niż spadają)
@@ -3425,7 +3586,9 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
             const peopleDelta = rivalsAheadBefore - rivalsAheadAfter;
 
             const prevIdx = state.urgentQuest ? state.urgentQuest.index : -1;
-            state.urgentQuest = pickRandomUrgentQuest(prevIdx);
+            const nextUrgentPick = pickRandomUrgentQuest(prevIdx, state.urgentQuestHistory);
+            state.urgentQuest = nextUrgentPick.quest;
+            state.urgentQuestHistory = nextUrgentPick.history;
             addLog(`⚡ NOWA NAGŁA MISJA NA JUTRO: "${state.urgentQuest.text}" (+${state.urgentQuest.xpValue} XP).`, "levelup");
 
             state.daysCompleted += 1;
@@ -3446,6 +3609,7 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
                 otherFreedomPayouts,
                 autoFailedCount: autoFailedTasks.length,
                 depositedCoinsToday,
+                depositedBreakdown: depositedBreakdown.slice(),
                 totalInVault,
                 dailyBonusTotal,
                 perfectBoostEarned,
@@ -3549,7 +3713,7 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
 
             // Rozliczenie każdego skarbca osobno:
             // - kategorie z celem tygodniowym: 100% salda + premia przy realizacji wszystkich celów;
-            // - przy niezaliczeniu celu: połowa salda pozostaje zamrożona w skarbcu (zaokrąglenie w górę);
+            // - przy niezaliczeniu celu: połowa salda trafia do portfela, a połowa zostaje zamrożona (zaokrąglenie zamrożonej części w górę);
             // - kategorie bez celu tygodniowego: wypłata całego salda.
             const categoryLabels = {
                 sila: 'SIŁA',
@@ -3571,7 +3735,7 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
                 const bonus = weeklyGoalMet && weeklyHabits.length > 0
                     ? weeklyHabits.reduce((sum, h) => sum + ((Number(h.xpValue) || 0) * 2), 0)
                     : 0;
-                const payout = weeklyGoalMet ? base + bonus : 0;
+                const payout = weeklyGoalMet ? base + bonus : Math.floor(base / 2);
                 const frozen = weeklyGoalMet ? 0 : Math.ceil(base / 2);
 
                 categoryPayouts[catKey] = {
@@ -3595,6 +3759,7 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
 
             state.coins += totalPaidOut;
             state.pendingCoins = pendingAfterSettlement;
+            state.weeklySessionDepositLedger = [];
             state.weeklyMissedDaily = 0;
             state.weekDaysCompleted = 0;
             state.weekResetLocked = true;
@@ -3620,7 +3785,9 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
                     addLog(`💀 PORAŻKA W LOŻY: Nie pokonano Bossa (${oldBossName})! Kara: -10 XP oraz -25 PKT Przewagi.`, "danger");
                 }
                 const prevBossIdx = state.weeklyBoss.index;
-                state.weeklyBoss = pickRandomWeeklyBoss(prevBossIdx);
+                const nextBossPick = pickRandomWeeklyBoss(prevBossIdx, state.weeklyBossHistory);
+                state.weeklyBoss = nextBossPick.boss;
+                state.weeklyBossHistory = nextBossPick.history;
                 addLog(`🔄 NOWY TYDZIEŃ: Nowy Boss [${state.weeklyBoss.category}]: ${state.weeklyBoss.name}!`, "levelup");
 
                 bossSummaryHtml = `
@@ -3646,10 +3813,10 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
                 const amountStyle = payout.weeklyGoalMet ? 'text-emerald-400' : 'text-amber-300';
                 const resultText = payout.weeklyGoalMet
                     ? `+${payout.payout} ₵ WYPŁACONO`
-                    : `${payout.frozen} ₵ ZAMROŻONE W SKARBCU`;
+                    : `+${payout.payout} ₵ WYPŁACONO · ${payout.frozen} ₵ ZAMROŻONE`;
                 const explanation = payout.weeklyGoalMet
                     ? `Warunek kategorii spełniony. Skarbiec: ${payout.base} ₵${payout.bonus ? ` + premia za realizację celu (+${payout.bonus} ₵)` : ''}. Całość przekazano do portfela.`
-                    : `Warunek tygodniowy nie został spełniony. Połowa salda (${payout.base} ₵) pozostaje w skarbcu: ${payout.frozen} ₵ po zaokrągleniu w górę. Środki nie przepadają i mogą zostać wypłacone po spełnieniu celu w kolejnym tygodniu.`;
+                    : `Warunek tygodniowy nie został spełniony. Saldo ${payout.base} ₵ podzielono na dwie części: ${payout.payout} ₵ wypłacono do portfela, a ${payout.frozen} ₵ pozostaje zamrożone w skarbcu (zaokrąglenie części zamrożonej w górę).`;
                 return `
                     <div class="p-2.5 rounded border ${panelStyle} space-y-1.5">
                         <div class="flex justify-between items-center gap-2 font-bold">
@@ -3813,6 +3980,9 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
                             <span class="text-slate-400">ODŁOŻONE MONETY DZISIAJ:</span>
                             <span class="text-amber-300 font-bold">+${depositedTodayVal} ₵ (W Skarbcu czeka: ${vaultTotalVal} ₵)</span>
                         </div>
+                        <div class="text-[10px] text-slate-400 border-b border-edge pb-2 space-y-1">
+                            ${(Array.isArray(rep.depositedBreakdown) && rep.depositedBreakdown.length) ? rep.depositedBreakdown.map(item => `<div>• ${escapeFreedomHtml(item)}</div>`).join('') : '<div>Brak depozytów w tym cyklu.</div>'}
+                        </div>
                         <div class="flex justify-between items-center">
                             <span class="text-slate-400">ZMIANA PUNKTÓW PRZEWAGI:</span>
                             <span class="${deltaColor} font-bold">${deltaSign}${rep.advantageDelta} PKT (Razem: ${rep.ptsAfter} PKT)</span>
@@ -3871,9 +4041,12 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
                 lastEndDayDate: null,
                 weekResetLocked: false,
                 weeklySessionDepositsMigrated: true,
+                weeklySessionDepositLedger: [],
                 habits: JSON.parse(JSON.stringify(initialHabits)),
-                weeklyBoss: pickRandomWeeklyBoss(),
-                urgentQuest: pickRandomUrgentQuest(),
+                weeklyBoss: null,
+                weeklyBossHistory: [],
+                urgentQuest: null,
+                urgentQuestHistory: [],
                 hardcoreHabit: null,
                 categoryStreaks: { sila: 0, intelekt: 0, wola: 0, finanse: 0 },
                 lastReport: null,
@@ -3885,6 +4058,13 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
                 lastWeeklyAudit: null,
                 logs: []
             };
+            const resetBossPick = pickRandomWeeklyBoss();
+            const resetUrgentPick = pickRandomUrgentQuest();
+            state.weeklyBoss = resetBossPick.boss;
+            state.weeklyBossHistory = resetBossPick.history;
+            state.urgentQuest = resetUrgentPick.quest;
+            state.urgentQuestHistory = resetUrgentPick.history;
+            ensureRandomPoolHistories();
             addLog("System został całkowicie zresetowany w chmurze do Poziomu 1.", "info");
             window.closeResetModal();
             await saveStateToCloud();
