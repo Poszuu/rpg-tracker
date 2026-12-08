@@ -100,9 +100,9 @@
         .system-window-perfect::before { border-color: #34d399; }
         .system-window-perfect::after { border-color: #059669; }
 
-        .system-window-spotify { border-color: rgba(29, 185, 84, 0.35); }
-        .system-window-spotify::before { border-color: #1db954; }
-        .system-window-spotify::after { border-color: #1aa34a; }
+        .system-window-dream { border-color: rgba(29, 185, 84, 0.35); }
+        .system-window-dream::before { border-color: #1db954; }
+        .system-window-dream::after { border-color: #1aa34a; }
 
         .header-scanline {
             background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.4), rgba(139, 92, 246, 0.4), transparent);
@@ -247,6 +247,10 @@
                         <div class="text-[11px] font-tech text-slate-400">Nagroda: <span class="text-emerald-400">+15 XP & +30 ₵</span> | Kara: <span class="text-rose-400">-10 XP & -25 PKT</span></div>
                     </div>
                     <p id="boss-desc" class="text-xs font-tech text-slate-400"></p>
+                    <div class="rounded border border-rose-500/20 bg-obsidian/60 p-2.5 space-y-1.5">
+                        <label for="boss-progress-note" class="block text-[10px] font-tech text-rose-300">WŁASNY POSTĘP / WYNIK (NP. LICZBA POWTÓRZEŃ)</label>
+                        <input id="boss-progress-note" type="text" maxlength="80" onblur="window.updateBossProgressNote(this.value)" placeholder="Np. 12 powtórzeń, 4 serie..." class="w-full bg-panel border border-edge rounded px-3 py-2 text-xs font-tech text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-rose-400/50">
+                    </div>
                     <div id="boss-tasks-container" class="space-y-2"></div>
                 </div>
             </section>
@@ -522,32 +526,32 @@
                 </div>
             </section>
 
-            <!-- MODUŁ AUDIO // SPOTIFY (LVL 15+) -->
-            <section class="system-window system-window-spotify rounded-lg p-5 sm:p-6">
+            <!-- MODUŁ: ŚWIADOME ŚNIENIE (LVL 15+) -->
+            <section class="system-window system-window-dream rounded-lg p-5 sm:p-6">
                 <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-3.5 border-b border-edge pb-3">
                     <div class="flex items-center gap-2.5">
                         <span class="w-2 h-2 rotate-45 bg-emerald-400 inline-block"></span>
                         <h2 class="text-emerald-300 font-anime font-bold text-xl tracking-wider uppercase">
-                            MODUŁ AUDIO // SPOTIFY
+                            MODUŁ: ŚWIADOME ŚNIENIE
                         </h2>
-                        <span class="text-[10px] font-tech text-emerald-300 px-2 py-0.5 bg-emerald-950/40 rounded border border-emerald-500/30">DŹWIĘK TŁA</span>
+                        <span class="text-[10px] font-tech text-emerald-300 px-2 py-0.5 bg-emerald-950/40 rounded border border-emerald-500/30">ŚWIADOME ŚNIENIE</span>
                     </div>
-                    <span id="spotify-badge" class="text-[11px] font-tech px-2.5 py-1 rounded bg-obsidian text-slate-400 border border-edge">
+                    <span id="dream-badge" class="text-[11px] font-tech px-2.5 py-1 rounded bg-obsidian text-slate-400 border border-edge">
                         🔒 WYMAGANY POZIOM 15
                     </span>
                 </div>
 
                 <!-- Widok zablokowany (Poziom < 15) -->
-                <div id="spotify-locked" class="py-4 text-center font-tech space-y-1 bg-obsidian/50 rounded border border-edge/60">
+                <div id="dream-locked" class="py-4 text-center font-tech space-y-1 bg-obsidian/50 rounded border border-edge/60">
                     <div class="text-slate-300 text-xs tracking-wider">[DOSTĘP ZABLOKOWANY — WYMAGANY POZIOM 15]</div>
                     <div class="text-[11px] text-slate-500 max-w-lg mx-auto">
-                        Po osiągnięciu Poziomu 15 system odblokuje dedykowany moduł audio wspierający Twoją koncentrację.
+                        Po osiągnięciu Poziomu 15 system odblokuje moduł poświęcony świadomemu śnieniu i pracy ze snem.
                     </div>
                 </div>
 
                 <!-- Widok odblokowany (Poziom >= 15) -->
-                <div id="spotify-unlocked" class="hidden bg-obsidian/85 p-4 rounded border border-emerald-500/30 font-tech text-xs text-center text-emerald-300">
-                    MODUŁ ODBLOKOWANY
+                <div id="dream-unlocked" class="hidden bg-obsidian/85 p-4 rounded border border-emerald-500/30 font-tech text-xs text-center text-emerald-300">
+                    MODUŁ ŚWIADOMEGO ŚNIENIA ODBLOKOWANY
                 </div>
             </section>
 
@@ -711,6 +715,15 @@
                 </p>
 
                 <div id="shop-items" class="space-y-2 text-xs font-tech"></div>
+                <div class="rounded border border-rose-500/30 bg-rose-950/10 p-3 space-y-2">
+                    <div class="text-[10px] font-tech font-bold tracking-wider text-rose-300">KARA ZA PRZEKROCZENIE CZASU ROZRYWKI</div>
+                    <p class="text-[10px] font-tech text-slate-400">Za każdą pełną godzinę ponad wykupiony limit: −3 XP. Wpisz liczbę dodatkowych pełnych godzin.</p>
+                    <div class="flex items-center gap-2">
+                        <input id="extra-play-hours" type="number" min="1" max="24" step="1" value="1" class="w-20 bg-panel border border-rose-500/30 rounded px-2.5 py-2 text-xs font-tech text-slate-200 text-center focus:outline-none focus:border-rose-400/60">
+                        <span class="text-[10px] font-tech text-slate-400">godz. × 3 XP</span>
+                        <button type="button" onclick="playAudioClick(); window.applyExtraPlayPenalty()" class="ml-auto px-3 py-2 rounded border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-200 text-[10px] font-tech font-bold">NAŁÓŻ KARĘ</button>
+                    </div>
+                </div>
             </section>
 
             <!-- Hierarchia Tytułów -->
@@ -734,8 +747,8 @@
     </main>
 
     <!-- OKNO MODALNE: WYPŁATA TYGODNIOWA ZE SKARBCA -->
-    <div id="weekly-payout-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
-        <div class="system-window rounded-lg p-6 max-w-lg w-full space-y-4 shadow-2xl border-amber-500/50">
+    <div id="weekly-payout-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-start sm:items-center justify-center overflow-y-auto p-4">
+        <div class="system-window rounded-lg p-6 max-w-lg w-full max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain space-y-4 shadow-2xl border-amber-500/50">
             <div class="flex justify-between items-start border-b border-edge pb-3">
                 <div>
                     <div class="text-[10px] font-tech text-amber-300 tracking-widest uppercase">[ROZLICZENIE CYKLU 7-DNIOWEGO]</div>
@@ -781,8 +794,8 @@
     </div>
 
     <!-- OKNO MODALNE: SYMULATOR PRZEWAGI (RAPORT KOŃCA DNIA) -->
-    <div id="advantage-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
-        <div class="system-window rounded-lg p-6 max-w-lg w-full space-y-4 shadow-2xl">
+    <div id="advantage-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-start sm:items-center justify-center overflow-y-auto p-4">
+        <div class="system-window rounded-lg p-6 max-w-lg w-full max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain space-y-4 shadow-2xl">
             <div class="flex justify-between items-start border-b border-edge pb-3">
                 <div>
                     <div class="text-[10px] font-tech text-sky-400 tracking-widest uppercase">[RAPORT ANALITYCZNY SYSTEMU]</div>
@@ -1413,7 +1426,6 @@
 
         const shopCatalog = [
             { id: 'real_hour', name: '🎮 1h Rozrywki Bez Wyrzutów', desc: 'Pozwolenie Systemu na 1h gry/serialu w realu.', cost: 35, type: 'real' },
-            { id: 'real_cheat', name: '🍔 Uczta Wojownika (Cheat Meal)', desc: 'Jednorazowy posiłek poza dietą zatwierdzony przez System.', cost: 40, type: 'real' },
             { id: 'real_free_day', name: '👑 Dzień Regeneracji (Wolne)', desc: 'Pełny dzień odpoczynku w realu bez utraty serii.', cost: 180, type: 'real' }
         ];
 
@@ -1479,12 +1491,12 @@
             sila: [
                 { id: 'dieta', name: 'Zdrowe odżywianie', xpValue: 2, status: 'pending' },
                 { id: 'suplementy', name: 'Suplementy + ocet', xpValue: 1, status: 'pending' },
-                { id: 'trening', name: 'Trening siłowy (3x w tyg.)', xpValue: 5, status: 'pending', weeklyTarget: 3, weeklyDone: 0 }
+                { id: 'trening', name: 'Trening siłowy (3x w tyg.)', xpValue: 5, status: 'pending', weeklyTarget: 3, weeklyDone: 0, weeklySessionDates: [] }
             ],
             intelekt: [
                 { id: 'jezyk', name: 'Nauka języka', xpValue: 2, status: 'pending' },
                 { id: 'ksiazka', name: 'Czytanie książki', xpValue: 2, status: 'pending' },
-                { id: 'pianino', name: 'Gra na pianinie (3x w tyg.)', xpValue: 3, status: 'pending', weeklyTarget: 3, weeklyDone: 0 }
+                { id: 'pianino', name: 'Gra na pianinie (3x w tyg.)', xpValue: 3, status: 'pending', weeklyTarget: 3, weeklyDone: 0, weeklySessionDates: [] }
             ],
             wola: [
                 { id: 'czysty_dzien', name: 'Dzień bez naruszenia Głównych Kajdan', xpValue: 0, status: 'pending', weeklyTarget: 7, weeklyDone: 0, weeklyCoinDeposit: 0, linkedToFreedomMain: true },
@@ -1493,7 +1505,7 @@
                 { id: 'sen_8h', name: 'Sen minimum 8 godzin', xpValue: 2, status: 'pending' }
             ],
             finanse: [
-                { id: 'finanse_praca', name: 'Praca nad finansami (min. 30 min, 3x w tyg.)', xpValue: 4, status: 'pending', weeklyTarget: 3, weeklyDone: 0, weeklyCoinDeposit: 8 }
+                { id: 'finanse_praca', name: 'Praca nad finansami (min. 30 min, 3x w tyg.)', xpValue: 4, status: 'pending', weeklyTarget: 3, weeklyDone: 0, weeklyCoinDeposit: 8, weeklySessionDates: [] }
             ]
         };
 
@@ -1528,6 +1540,7 @@
                     }
                     if (defaultHabit.weeklyTarget && existing.weeklyDone === undefined) existing.weeklyDone = 0;
                     if (existing.status === undefined) existing.status = 'pending';
+                    if (existing.weeklyTarget && !Array.isArray(existing.weeklySessionDates)) existing.weeklySessionDates = [];
                 }
             }
             return merged;
@@ -1551,6 +1564,7 @@
                 name: template.name,
                 desc: template.desc,
                 defeated: false,
+                progressNote: '',
                 tasks: JSON.parse(JSON.stringify(template.tasks))
             };
         }
@@ -1562,6 +1576,7 @@
             advantagePoints: 100,
             rivals: rankingRivals,
             daysCompleted: 0, perfectDays: 0,
+            lastEndDayDate: null,
             weekResetLocked: false,
             weeklySessionDepositsMigrated: true,
             habits: JSON.parse(JSON.stringify(initialHabits)),
@@ -1608,7 +1623,8 @@
                     releaseBonusClaimed: item.releaseBonusClaimed === true,
                     campaign: Math.max(1, Math.floor(Number(item.campaign) || 1)),
                     campaignHasPayout: item.campaignHasPayout === true,
-                    lastCleanDayDate: item.lastCleanDayDate || null
+                    lastCleanDayDate: item.lastCleanDayDate || null,
+                    cleanDaysInCycle: Math.max(0, Math.min(6, Math.floor(Number(item.cleanDaysInCycle) || 0)))
                 })) : [],
                 events: Array.isArray(source.events) ? source.events : [],
                 acts: Array.isArray(source.acts) ? source.acts : []
@@ -1738,22 +1754,78 @@
             return Math.max(0, Math.floor((now - anchor) / (24 * 60 * 60 * 1000)));
         }
 
+        // Ważne i Poboczne Kajdany rozliczają własną, niezależną serię 7 czystych dni.
+        // AURA trafia do wyniku natychmiast po 7/7, bez oczekiwania na „Nowy Tydzień”.
+        function recordOtherShackleCleanDays(dateKey = freedomDateKey()) {
+            if (!state.freedom) state.freedom = createDefaultFreedomState();
+            const payouts = [];
+            (state.freedom.shackles || []).forEach(shackle => {
+                if (shackle.status !== 'active' || shackle.type === 'main') return;
+                if (shackle.lastBreachDate === dateKey) {
+                    shackle.lastCleanDayDate = dateKey;
+                    return;
+                }
+                if (shackle.lastCleanDayDate === dateKey) return;
+
+                if (shackle.lastCleanDayDate) {
+                    const prev = new Date(`${shackle.lastCleanDayDate}T00:00:00`);
+                    const current = new Date(`${dateKey}T00:00:00`);
+                    const gap = Math.round((current.getTime() - prev.getTime()) / 86400000);
+                    if (gap > 1) {
+                        shackle.cleanDaysInCycle = 0;
+                        addFreedomEvent({
+                            type: 'clean_streak_gap', shackleId: shackle.id, shackleName: shackle.name, delta: 0,
+                            detail: `Przerwa ${gap - 1} dni bez zamkniętego End of Day. Bieżący licznik wrócił do 0/7; wcześniejsza AURA pozostaje zachowana.`,
+                            campaign: shackle.campaign || 1
+                        }, shackle);
+                    }
+                }
+
+                shackle.cleanDaysInCycle = Math.min(7, (Number(shackle.cleanDaysInCycle) || 0) + 1);
+                shackle.lastCleanDayDate = dateKey;
+                shackle.lastCleanDayAt = new Date().toISOString();
+                const target = Math.max(4, Number(shackle.targetWeeks) || 13);
+                const completed = Math.max(0, Number(shackle.completedWeeks) || 0);
+                if (shackle.cleanDaysInCycle >= 7 && completed < target) {
+                    const reward = Number(FREEDOM_TYPE_CONFIG[shackle.type]?.reward) || 3;
+                    shackle.completedWeeks = completed + 1;
+                    shackle.cleanDaysInCycle = 0;
+                    shackle.auraBalance = (Number(shackle.auraBalance) || 0) + reward;
+                    shackle.campaignHasPayout = true;
+                    shackle.nextPayoutAt = Date.now() + FREEDOM_WEEK_MS;
+                    state.freedom.score = (Number(state.freedom.score) || 0) + reward;
+                    addFreedomEvent({
+                        type: 'weekly_reward', shackleId: shackle.id, shackleName: shackle.name, delta: reward,
+                        detail: `Natychmiastowa wypłata po 7/7 kolejnych czystych dniach: +${reward} AURY (${shackle.completedWeeks}/${target}).`,
+                        campaign: shackle.campaign || 1
+                    }, shackle);
+                    addLog(`PROTOKÓŁ WOLNOŚCI: Kajdany „${shackle.name}” osiągnęły 7/7 dni. Natychmiast przyznano +${reward} AURY (${shackle.completedWeeks}/${target}).`, 'success');
+                    payouts.push({ id: shackle.id, name: shackle.name, reward, progress: shackle.completedWeeks, target });
+                } else {
+                    addFreedomEvent({
+                        type: 'clean_day', shackleId: shackle.id, shackleName: shackle.name, delta: 0,
+                        detail: `End of Day: czysty dzień potwierdzony (${shackle.cleanDaysInCycle}/7).`,
+                        campaign: shackle.campaign || 1
+                    }, shackle);
+                }
+            });
+            return payouts;
+        }
+
         function settleFreedomWeek(now = Date.now(), mainWeeklyGoalMet = false) {
             if (!state.freedom) state.freedom = createDefaultFreedomState();
             const results = [];
             (state.freedom.shackles || []).forEach(shackle => {
-                if (shackle.status !== 'active') return;
+                if (shackle.status !== 'active' || shackle.type !== 'main') return;
                 const target = Math.max(4, Number(shackle.targetWeeks) || 13);
                 const before = Number(shackle.completedWeeks) || 0;
                 const nextAt = Number(shackle.nextPayoutAt) || (Date.parse(shackle.createdAt) + FREEDOM_WEEK_MS);
                 let cyclesPaid = 0;
                 let rewardPaid = 0;
 
-                const isMainShackle = shackle.type === 'main';
-                const periodConfirmed = isMainShackle ? mainWeeklyGoalMet === true : now >= nextAt;
+                const periodConfirmed = mainWeeklyGoalMet === true;
                 if (before < target && periodConfirmed) {
-                    // Dla Głównych Kajdan warunkiem jest ten sam licznik Woli 7/7,
-                    // który decyduje o wypłacie skarbca. Pozostałe kajdany zachowują dotychczasowe rozliczenie.
+                    // Główne Kajdany używają wyłącznie wspólnego licznika Woli 7/7.
                     cyclesPaid = 1;
                     const rewardEach = Number(FREEDOM_TYPE_CONFIG[shackle.type]?.reward) || 3;
                     rewardPaid = rewardEach;
@@ -1765,11 +1837,11 @@
                     addFreedomEvent({
                         type: 'weekly_reward', shackleId: shackle.id, shackleName: shackle.name,
                         delta: rewardEach,
-                        detail: isMainShackle ? `Wola 7/7: pełny tydzień bez naruszenia. +${rewardEach} Wolności.` : `Pełne 7 dni bez naruszenia: +${rewardEach} Wolności.`,
+                        detail: `Wola 7/7: pełny tydzień bez naruszenia Głównych Kajdan. +${rewardEach} Wolności.`,
                         campaign: shackle.campaign || 1
                     }, shackle);
                     addLog(`PROTOKÓŁ WOLNOŚCI: Kajdany „${shackle.name}” — +${rewardPaid} Wolności (${shackle.completedWeeks}/${target}).`, 'success');
-                } else if (isMainShackle && !mainWeeklyGoalMet && before > 0 && before < target) {
+                } else if (!mainWeeklyGoalMet && before > 0 && before < target) {
                     // Niepełny tydzień przerywa serię tygodni potrzebną do uwolnienia,
                     // ale nie jest automatycznie naruszeniem i nie odbiera już zdobytej AURY.
                     shackle.completedWeeks = 0;
@@ -1849,6 +1921,8 @@
                 releaseBonusClaimed: false,
                 releaseBonusPaid: 0,
                 lastBreachDate: null,
+                lastCleanDayDate: null,
+                cleanDaysInCycle: 0,
                 campaign: 1,
                 campaignHasPayout: false,
                 events: []
@@ -1879,13 +1953,14 @@
             state.freedom.score = (Number(state.freedom.score) || 0) - penalty;
             shackle.auraBalance = 0;
             shackle.completedWeeks = 0;
+            shackle.cleanDaysInCycle = 0;
+            shackle.lastCleanDayDate = today;
             shackle.cycleStartedAt = Date.now();
             shackle.nextPayoutAt = Date.now() + FREEDOM_WEEK_MS;
             shackle.lastBreachDate = today;
             if (shackle.type === 'main') {
                 const linkedWolaTask = getMainWolaWeeklyTask();
                 if (linkedWolaTask) linkedWolaTask.weeklyDone = 0;
-                shackle.lastCleanDayDate = today;
             }
             state.weekResetLocked = false;
             shackle.lastBreachAt = new Date().toISOString();
@@ -1943,6 +2018,8 @@
             shackle.lastBreachDate = null;
             shackle.lastBreachAt = null;
             shackle.lastBreachReason = '';
+            shackle.lastCleanDayDate = null;
+            shackle.cleanDaysInCycle = 0;
             shackle.reactivatedAt = new Date(now).toISOString();
             syncWolaWeeklyTaskConfig();
             addFreedomEvent({ type: 'reactivated', shackleId: shackle.id, shackleName: shackle.name, delta: 0, detail: `Przywrócono kajdany. Nowa próba ${shackle.campaign}; poprzedni bonus nie będzie powtórzony.` }, shackle);
@@ -2064,6 +2141,7 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                 const daysToReward = Math.max(0, Math.ceil((nextAt - Date.now()) / (24 * 60 * 60 * 1000)));
                 const mainWeekTask = shackle.type === 'main' ? getMainWolaWeeklyTask() : null;
                 const mainWeekDone = mainWeekTask ? Math.min(7, Number(mainWeekTask.weeklyDone) || 0) : 0;
+                const cleanDays = shackle.type === 'main' ? mainWeekDone : Math.min(7, Number(shackle.cleanDaysInCycle) || 0);
                 const pct = Math.max(0, Math.min(100, Math.round((progress / target) * 100)));
                 const breachedToday = shackle.lastBreachDate === today;
                 const canEditWeeks = shackle.releaseBonusClaimed !== true && shackle.campaignHasPayout !== true && progress === 0 && balance === 0;
@@ -2080,13 +2158,13 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                         </div>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px] font-tech">
                             <div class="bg-panel/80 rounded p-2"><div class="text-slate-500">POSTĘP</div><div class="text-slate-100 font-bold text-sm">${progress}/${target}</div></div>
-                            <div class="bg-panel/80 rounded p-2"><div class="text-slate-500">${shackle.type === 'main' ? 'WOLA W TYM TYGODNIU' : 'PASSA'}</div><div class="text-slate-100 font-bold text-sm">${shackle.type === 'main' ? `${mainWeekDone}/7 dni` : `${getShackleElapsedDays(shackle)} dni`}</div></div>
+                            <div class="bg-panel/80 rounded p-2"><div class="text-slate-500">${shackle.type === 'main' ? 'WOLA W TYM TYGODNIU' : 'CZYSTE DNI W CYKLU'}</div><div class="text-slate-100 font-bold text-sm">${cleanDays}/7 dni</div></div>
                             <div class="bg-panel/80 rounded p-2"><div class="text-slate-500">SALDO KAJDAN</div><div class="text-violet-300 font-bold text-sm">+${balance}</div></div>
                             <div class="bg-panel/80 rounded p-2"><div class="text-slate-500">STAWKA</div><div class="text-emerald-300 font-bold text-sm">+${weeklyReward}/7 dni</div></div>
                         </div>
                         <div class="w-full bg-panel rounded-full h-2 overflow-hidden"><div class="h-2 rounded-full bg-violet-500" style="width:${pct}%"></div></div>
                         <div class="flex flex-wrap justify-between gap-1 text-[10px] font-tech text-slate-500">
-                            <span>${eligible ? 'Można zdjąć kajdany.' : shackle.type === 'main' ? `Do tygodniowej wypłaty: ${mainWeekDone}/7 dni potwierdzonych w End of Day` : `Następna wypłata: ${daysToReward === 0 ? 'do rozliczenia przy zamknięciu tygodnia' : `za ${daysToReward} dni`}`}</span>
+                            <span>${eligible ? 'Można zdjąć kajdany.' : shackle.type === 'main' ? `Wypłata +10 AURY dopiero przy „Nowy Tydzień” po 7/7: ${mainWeekDone}/7` : `Wypłata +${weeklyReward} AURY automatycznie po 7/7 czystych dni: ${cleanDays}/7`}</span>
                             <span>Do cofnięcia przy naruszeniu: ${Math.max(balance, 3)} AURY</span>
                         </div>
                         <div class="flex flex-col sm:flex-row gap-2">
@@ -2202,6 +2280,7 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                         rivals: cloudData.rivals || rankingRivals,
                         daysCompleted: cloudData.daysCompleted || 0,
                         perfectDays: cloudData.perfectDays || 0,
+                        lastEndDayDate: cloudData.lastEndDayDate || null,
                         weekResetLocked: cloudData.weekResetLocked === true,
                         weeklySessionDepositsMigrated: cloudData.weeklySessionDepositsMigrated === true,
                         habits: mergeHabitsWithDefaults(cloudData.habits),
@@ -2212,7 +2291,7 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                         lastReport: cloudData.lastReport || null,
                         categoryNotes: { sila: '', intelekt: '', wola: '', finanse: '', ...(cloudData.categoryNotes || {}) },
                         weeklyMissedDaily: Number(cloudData.weeklyMissedDaily) || 0,
-                        weekDaysCompleted: Number(cloudData.weekDaysCompleted) || 0,
+                        weekDaysCompleted: cloudData.weekDaysCompleted !== undefined ? (Number(cloudData.weekDaysCompleted) || 0) : 7, // migracja: starsze profile nie miały licznika; pozwól jednorazowo rozliczyć trwający cykl
                         pendingPenalties: cloudData.pendingPenalties || [],
                         penaltyHistory: cloudData.penaltyHistory || [],
                         lastWeeklyAudit: cloudData.lastWeeklyAudit || null,
@@ -2255,6 +2334,7 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                         advantagePoints: 100,
                         rivals: JSON.parse(JSON.stringify(rankingRivals)),
                         daysCompleted: 0, perfectDays: 0,
+                        lastEndDayDate: null,
                         weekResetLocked: false,
                         weeklySessionDepositsMigrated: true,
                         habits: JSON.parse(JSON.stringify(initialHabits)),
@@ -2508,7 +2588,7 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
             renderWeeklyAudit();
             renderHardcoreSection();
             renderWorkChangeSection();
-            renderSpotifyModule();
+            renderLucidDreamingModule();
             renderPerfectDayModule();
             renderShop();
             renderTitlesList();
@@ -2551,6 +2631,8 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                 ? `💀 POKONANO: ${boss.name}`
                 : `👹 ${boss.name}`;
             document.getElementById('boss-desc').innerText = boss.desc;
+            const progressNoteField = document.getElementById('boss-progress-note');
+            if (progressNoteField && document.activeElement !== progressNoteField) progressNoteField.value = String(boss.progressNote || '');
 
             if (boss.defeated) {
                 badge.innerText = "✓ POKONANY (+15 XP & +30 ₵)";
@@ -2571,6 +2653,12 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                 </div>
             `).join('');
         }
+
+        window.updateBossProgressNote = function(value) {
+            if (!state.weeklyBoss) return;
+            state.weeklyBoss.progressNote = String(value || '').trim().slice(0, 80);
+            saveStateToCloud();
+        };
 
         window.toggleBossTask = function(idx) {
             if (state.level < 7) return;
@@ -2600,10 +2688,10 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
             render();
         };
 
-        function renderSpotifyModule() {
-            const lockedDiv = document.getElementById('spotify-locked');
-            const unlockedDiv = document.getElementById('spotify-unlocked');
-            const badge = document.getElementById('spotify-badge');
+        function renderLucidDreamingModule() {
+            const lockedDiv = document.getElementById('dream-locked');
+            const unlockedDiv = document.getElementById('dream-unlocked');
+            const badge = document.getElementById('dream-badge');
 
             if (state.level < 15) {
                 lockedDiv.classList.remove('hidden');
@@ -2736,6 +2824,28 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
 
             saveStateToCloud();
             render();
+        };
+
+        window.applyExtraPlayPenalty = function() {
+            const field = document.getElementById('extra-play-hours');
+            const hours = Number(field?.value);
+            if (!Number.isInteger(hours) || hours < 1 || hours > 24) {
+                return showNotification('Wpisz liczbę pełnych dodatkowych godzin od 1 do 24.');
+            }
+            const requestedPenalty = hours * 3;
+            if (!window.confirm(`Potwierdź karę za ${hours} dodatkowych ${hours === 1 ? 'godzinę' : 'godziny'} rozrywki.
+
+Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
+            const beforeTotalXp = Number(state.totalXp) || 0;
+            adjustXP(-requestedPenalty);
+            const actualPenalty = Math.max(0, beforeTotalXp - (Number(state.totalXp) || 0));
+            addLog(`KARA ZA PRZEKROCZENIE ROZRYWKI: ${hours} pełnych dodatkowych godzin. Odjęto ${actualPenalty} XP (stawka 3 XP/godz.).`, 'danger');
+            if (field) field.value = '1';
+            saveStateToCloud();
+            render();
+            showNotification(actualPenalty === requestedPenalty
+                ? `Nałożono karę: -${actualPenalty} XP.`
+                : `Nałożono maksymalną możliwą karę: -${actualPenalty} XP. Dostępne XP nie wystarczyło na pełne -${requestedPenalty} XP.`);
         };
 
         function renderHardcoreSection() {
@@ -2953,6 +3063,32 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                     container.appendChild(box);
                     return;
                 }
+                if (habit.weeklyTarget) {
+                    const doneCount = Math.min(Number(habit.weeklyDone) || 0, Number(habit.weeklyTarget) || 0);
+                    const targetCount = Number(habit.weeklyTarget) || 0;
+                    const sessionDates = Array.isArray(habit.weeklySessionDates) ? habit.weeklySessionDates : [];
+                    const doneToday = sessionDates.includes(freedomDateKey());
+                    const weeklyComplete = doneCount >= targetCount;
+                    const weeklyCard = document.createElement('div');
+                    weeklyCard.className = `flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded border ${weeklyComplete ? 'bg-emerald-950/20 border-emerald-500/40' : 'bg-obsidian/80 border-sky-500/30'}`;
+                    weeklyCard.innerHTML = `
+                        <div class="min-w-0">
+                            <div class="font-medium text-sm flex items-center flex-wrap ${weeklyComplete ? 'text-emerald-300' : 'text-slate-200'}">
+                                <span>${habit.name}</span>
+                                <span class="ml-2 px-2 py-0.5 text-[10px] font-tech rounded border ${weeklyComplete ? 'text-emerald-300 border-emerald-500/40 bg-emerald-950/40' : 'text-sky-300 border-sky-500/30 bg-sky-950/30'}">TYDZIEŃ: ${doneCount}/${targetCount} ${weeklyComplete ? '✓ CEL OSIĄGNIĘTY' : ''}</span>
+                            </div>
+                            <div class="text-[10px] font-tech text-slate-500 mt-1">+${habit.xpValue} XP i +${getWeeklyCoinDeposit(habit)} ₵ za każdą sesję. Jedno zaliczenie dziennie; cel i pucharki rozliczane przy „Nowy Tydzień”.</div>
+                            <div class="text-[10px] font-tech mt-1 ${doneToday ? 'text-emerald-300' : 'text-slate-600'}">${doneToday ? 'Dzisiejsza sesja została zaliczona — możesz ją cofnąć.' : 'Dzisiejsza sesja nie została jeszcze zaliczona.'}</div>
+                        </div>
+                        <div class="flex items-center gap-2 font-tech text-[10px] shrink-0">
+                            <button type="button" onclick="playAudioClick(); window.markWeeklySessionDone('${catKey}', '${habit.id}')" ${doneToday || weeklyComplete ? 'disabled' : ''} class="px-3 py-2 rounded border ${doneToday || weeklyComplete ? 'bg-panel text-slate-600 border-edge cursor-not-allowed' : 'bg-emerald-950/30 hover:bg-emerald-900/50 text-emerald-300 border-emerald-500/40'}">✓ ZALICZ SESJĘ</button>
+                            <button type="button" onclick="playAudioClick(); window.undoWeeklySessionToday('${catKey}', '${habit.id}')" ${!doneToday ? 'disabled' : ''} class="px-3 py-2 rounded border ${doneToday ? 'bg-rose-950/20 hover:bg-rose-900/40 text-rose-300 border-rose-500/40' : 'bg-panel text-slate-600 border-edge cursor-not-allowed'}">COFNIJ DZISIEJSZĄ</button>
+                        </div>
+                    `;
+                    container.appendChild(weeklyCard);
+                    return;
+                }
+
                 const isDone = habit.status === 'done';
                 const isFailed = habit.status === 'failed';
 
@@ -2960,15 +3096,6 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                 if (isDone) borderStyle = 'bg-emerald-950/20 border-emerald-500/40';
                 if (isFailed) borderStyle = 'bg-rose-950/20 border-rose-500/40';
 
-                let weeklyBadge = '';
-                if (habit.weeklyTarget) {
-                    const doneCount = habit.weeklyDone || 0;
-                    const isWeeklyComplete = doneCount >= habit.weeklyTarget;
-                    const badgeColor = isWeeklyComplete
-                        ? 'text-emerald-300 border-emerald-500/40 bg-emerald-950/40'
-                        : 'text-sky-300 border-sky-500/30 bg-sky-950/30';
-                    weeklyBadge = `<span class="ml-2 px-2 py-0.5 text-[10px] font-tech rounded border ${badgeColor}">TYDZIEŃ: ${doneCount}/${habit.weeklyTarget} ${isWeeklyComplete ? '✓ (CEL 3/3 — WYPŁATA PRZY RESECIE)' : ''}</span>`;
-                }
 
                 const item = document.createElement('div');
                 item.className = `flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded border transition ${borderStyle}`;
@@ -2977,26 +3104,23 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                     <div>
                         <div class="font-medium text-sm flex items-center flex-wrap ${isDone ? 'line-through text-emerald-300' : isFailed ? 'text-rose-300' : 'text-slate-200'}">
                             <span>${habit.name}</span>
-                            ${weeklyBadge}
                         </div>
                         <div class="text-[11px] font-tech mt-1 text-slate-500">
                             Wykonanie: <span class="text-emerald-400/90">+${habit.xpValue} XP</span>
                             <span class="mx-1 text-slate-700">|</span>
                             Kara: <span class="text-rose-400/90">-${habit.xpValue} XP</span>
                             <span class="mx-1 text-slate-700">|</span>
-                            ${habit.weeklyTarget
-                                ? `Depozyt tygodniowy: <span class="text-amber-300/80">+${getWeeklyCoinDeposit(habit)} ₵ / sesję</span>`
-                                : `Wkład do dziennego depozytu: <span class="text-amber-300/80">+${(Number(habit.xpValue) || 0) * 2} ₵</span> (po wykonaniu wszystkich zadań codziennych w kategorii)`}
+                            Wkład do dziennego depozytu: <span class="text-amber-300/80">+${(Number(habit.xpValue) || 0) * 2} ₵</span> (po wykonaniu wszystkich zadań codziennych w kategorii)
                         </div>
                     </div>
                     <div class="flex items-center gap-2 font-tech text-xs shrink-0">
                         <button onclick="playAudioClick(); window.markHabitDone('${catKey}', '${habit.id}')" 
                             class="px-3 py-1.5 rounded border transition flex items-center gap-1 ${isDone ? 'bg-emerald-600/80 text-white border-emerald-400 font-bold' : 'bg-panel hover:bg-emerald-950/50 text-emerald-400 border-edge hover:border-emerald-500/50'}">
-                            ✓ Wykonano (+${habit.xpValue})
+                            ${isDone ? '↩ Cofnij wykonanie' : `✓ Wykonano (+${habit.xpValue})`}
                         </button>
                         <button onclick="playAudioClick(); window.markHabitFailed('${catKey}', '${habit.id}')" 
                             class="px-3 py-1.5 rounded border transition ${isFailed ? 'bg-rose-600/80 text-white border-rose-400 font-bold' : 'bg-panel hover:bg-rose-950/50 text-rose-400 border-edge hover:border-rose-500/50'}">
-                            ✗ Porażka (-${habit.xpValue})
+                            ${isFailed ? '↩ Cofnij porażkę' : `✗ Porażka (-${habit.xpValue})`}
                         </button>
                     </div>
                 `;
@@ -3004,63 +3128,92 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
             });
         }
 
+        window.markWeeklySessionDone = function(catKey, habitId) {
+            const habit = state.habits?.[catKey]?.find(h => h.id === habitId && h.weeklyTarget);
+            if (!habit) return;
+            const today = freedomDateKey();
+            if (!Array.isArray(habit.weeklySessionDates)) habit.weeklySessionDates = [];
+            if (habit.weeklySessionDates.includes(today)) return showNotification('Dzisiejsza sesja została już zaliczona. Możesz ją cofnąć, ale nie naliczać drugi raz.');
+            const target = Math.max(1, Number(habit.weeklyTarget) || 1);
+            const count = Math.max(0, Number(habit.weeklyDone) || 0);
+            if (count >= target) return showNotification(`Cel tygodniowy „${habit.name}” został już osiągnięty (${count}/${target}).`);
+
+            habit.weeklySessionDates.push(today);
+            habit.weeklyDone = Math.min(target, count + 1);
+            habit.status = 'done';
+            state.weekResetLocked = false;
+            const deposit = getWeeklyCoinDeposit(habit);
+            state.pendingCoins[catKey] = (Number(state.pendingCoins?.[catKey]) || 0) + deposit;
+            adjustXP(Number(habit.xpValue) || 0);
+            addLog(`ZALICZONO SESJĘ TYGODNIOWĄ: „${habit.name}” (${habit.weeklyDone}/${target}), +${Number(habit.xpValue) || 0} XP i +${deposit} ₵ do skarbca.`, 'success');
+            saveStateToCloud();
+            render();
+        };
+
+        window.undoWeeklySessionToday = function(catKey, habitId) {
+            const habit = state.habits?.[catKey]?.find(h => h.id === habitId && h.weeklyTarget);
+            if (!habit || !Array.isArray(habit.weeklySessionDates)) return;
+            const today = freedomDateKey();
+            const index = habit.weeklySessionDates.indexOf(today);
+            if (index < 0) return showNotification('Brak dzisiejszej sesji do cofnięcia.');
+            habit.weeklySessionDates.splice(index, 1);
+            habit.weeklyDone = Math.max(0, (Number(habit.weeklyDone) || 0) - 1);
+            habit.status = 'pending';
+            state.pendingCoins[catKey] = Math.max(0, (Number(state.pendingCoins?.[catKey]) || 0) - getWeeklyCoinDeposit(habit));
+            adjustXP(-(Number(habit.xpValue) || 0));
+            state.weekResetLocked = false;
+            addLog(`COFNIĘTO DZISIEJSZĄ SESJĘ: „${habit.name}” (-${Number(habit.xpValue) || 0} XP i -${getWeeklyCoinDeposit(habit)} ₵; ${habit.weeklyDone}/${habit.weeklyTarget}).`, 'info');
+            saveStateToCloud();
+            render();
+        };
+
         window.markHabitDone = function(catKey, habitId) {
-            const habit = state.habits[catKey].find(h => h.id === habitId);
+            const habit = state.habits?.[catKey]?.find(h => h.id === habitId);
             if (!habit) return;
             if (habit.linkedToFreedomMain) return showNotification('Ten licznik jest połączony z Głównymi Kajdanami i zalicza dzień automatycznie przy End of Day.');
+            if (habit.weeklyTarget) return window.markWeeklySessionDone(catKey, habitId);
             state.weekResetLocked = false;
 
             if (habit.status === 'done') {
                 habit.status = 'pending';
-                if (habit.weeklyTarget && habit.weeklyDone > 0) habit.weeklyDone--;
-                const weeklyDeposit = getWeeklyCoinDeposit(habit);
-                if (weeklyDeposit > 0) state.pendingCoins[catKey] = Math.max(0, (state.pendingCoins[catKey] || 0) - weeklyDeposit);
-                adjustXP(-habit.xpValue);
-                addLog(`Cofnięto wykonanie: "${habit.name}" (-${habit.xpValue} XP).`, "info");
+                adjustXP(-(Number(habit.xpValue) || 0));
+                addLog(`Cofnięto wykonanie: „${habit.name}” (-${habit.xpValue} XP).`, 'info');
             } else {
-                if (habit.weeklyTarget && habit.status !== 'done' && (habit.weeklyDone || 0) >= habit.weeklyTarget) {
-                    showNotification(`Cel tygodniowy dla zadania „${habit.name}” został już osiągnięty.`);
-                    return;
+                if (habit.status === 'failed') {
+                    adjustXP((Number(habit.xpValue) || 0) * 2);
+                    delete habit.failurePreviousStatus;
+                } else {
+                    adjustXP(Number(habit.xpValue) || 0);
                 }
-                if (habit.status === 'failed') adjustXP(habit.xpValue);
                 habit.status = 'done';
-                if (habit.weeklyTarget) habit.weeklyDone = Math.min(habit.weeklyTarget, (habit.weeklyDone || 0) + 1);
-                const weeklyDeposit = getWeeklyCoinDeposit(habit);
-                if (weeklyDeposit > 0) {
-                    state.pendingCoins[catKey] = (state.pendingCoins[catKey] || 0) + weeklyDeposit;
-                    addLog(`🏦 DEPOZYT ${catKey.toUpperCase()}: +${weeklyDeposit} ₵ za sesję tygodniową.`, 'levelup');
-                }
-                adjustXP(habit.xpValue);
-                addLog(`ZALICZONO: "${habit.name}" (+${habit.xpValue} XP).`, "success");
+                addLog(`ZALICZONO: „${habit.name}” (+${habit.xpValue} XP).`, 'success');
             }
-
             saveStateToCloud();
             render();
         };
 
         window.markHabitFailed = function(catKey, habitId) {
-            const habit = state.habits[catKey].find(h => h.id === habitId);
+            const habit = state.habits?.[catKey]?.find(h => h.id === habitId);
             if (!habit) return;
             if (habit.linkedToFreedomMain) return showNotification('Naruszenie zapisuje się w Protokole Wolności przy Głównych Kajdanach.');
+            if (habit.weeklyTarget) return showNotification('Zadania tygodniowe rozliczają liczbę sesji przy „Nowy Tydzień”. Zaliczenie sesji można cofnąć osobnym przyciskiem.');
             state.weekResetLocked = false;
+            const xp = Number(habit.xpValue) || 0;
 
             if (habit.status === 'failed') {
-                habit.status = 'pending';
-                adjustXP(habit.xpValue);
-                addLog(`Cofnięto porażkę: "${habit.name}" (+${habit.xpValue} XP przywrócone).`, "info");
+                const previousStatus = habit.failurePreviousStatus === 'done' ? 'done' : 'pending';
+                habit.status = previousStatus;
+                adjustXP(previousStatus === 'done' ? xp * 2 : xp);
+                delete habit.failurePreviousStatus;
+                addLog(`COFNIĘTO PORAŻKĘ: „${habit.name}”. Przywrócono poprzedni status (${previousStatus === 'done' ? 'wykonane' : 'oczekujące'}) i skorygowano XP.`, 'info');
+                showNotification('Cofnięto błędne oznaczenie porażki. Ciągłość nie została naruszona.');
             } else {
-                if (habit.status === 'done') {
-                    if (habit.weeklyTarget && habit.weeklyDone > 0) habit.weeklyDone--;
-                    const weeklyDeposit = getWeeklyCoinDeposit(habit);
-                    if (weeklyDeposit > 0) state.pendingCoins[catKey] = Math.max(0, (state.pendingCoins[catKey] || 0) - weeklyDeposit);
-                    adjustXP(-habit.xpValue);
-                }
+                habit.failurePreviousStatus = habit.status === 'done' ? 'done' : 'pending';
+                // Oznaczenie błędu nie resetuje serii natychmiast. Dopiero End of Day rozlicza stan końcowy.
+                adjustXP(habit.status === 'done' ? -xp * 2 : -xp);
                 habit.status = 'failed';
-                adjustXP(-habit.xpValue);
-
-                if (!habit.weeklyTarget) state.categoryStreaks[catKey] = 0;
-                addLog(`PORAŻKA: Nie wykonano "${habit.name}". Kara -${habit.xpValue} XP${!habit.weeklyTarget ? ` oraz reset serii w kategorii ${catKey.toUpperCase()}` : ' (zadanie tygodniowe)'}!`, "danger");
-                showNotification(`Porażka: -${habit.xpValue} XP${!habit.weeklyTarget ? ' oraz reset serii!' : '.'}`);
+                addLog(`PORAŻKA: Nie wykonano „${habit.name}”. Kara -${xp} XP. Seria zostanie rozliczona dopiero przy End of Day.`, 'danger');
+                showNotification(`Porażka: -${xp} XP. Możesz cofnąć błędne oznaczenie przed End of Day.`);
             }
 
             saveStateToCloud();
@@ -3079,7 +3232,7 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                 playAudioLevelUp();
                 addLog(`🎉 AWANS NA POZIOM ${state.level}! Tytuł: «${newRank}»`, "levelup");
                 if (state.level === 7) addLog(`👹 ODBLOKOWANO LOŻE Z BOSSAMI TYGODNIOWYMI!`, "levelup");
-                if (state.level === 15) addLog(`🎵 ODBLOKOWANO MODUŁ AUDIO // SPOTIFY!`, "levelup");
+                if (state.level === 15) addLog(`🎵 ODBLOKOWANO MODUŁ: ŚWIADOME ŚNIENIE!`, "levelup");
                 if (state.level === 25) addLog(`❖ ODBLOKOWANO PROTOKÓŁ HARDCORE!`, "levelup");
                 if (state.level === 30) addLog(`⚡ ODBLOKOWANO REZONANS ABSOLUTNY — 100% ZADAŃ CODZIENNYCH (+2 XP)!`, "levelup");
                 if (state.level === 50) addLog(`🔓 ODBLOKOWANO QUEST: ZMIANA PRACY!`, "levelup");
@@ -3099,6 +3252,11 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
 
         // ZAKOŃCZENIE CYKLU DNIA Z SYMULACJĄ RYWALI (Tabela pucharów rośnie i spada, ale z przewagą wzrostu)
         window.endDay = function() {
+            const todayCycleKey = freedomDateKey();
+            if (state.lastEndDayDate === todayCycleKey) {
+                showNotification('Cykl dnia został już dzisiaj zamknięty. Kolejny End of Day będzie dostępny po rozpoczęciu następnej doby.');
+                return;
+            }
             const requiredNotes = ['sila', 'intelekt', 'wola'];
             const notesForToday = {};
             for (const key of requiredNotes) {
@@ -3138,8 +3296,9 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
             if (!state.rivals) state.rivals = JSON.parse(JSON.stringify(rankingRivals));
             state.weekResetLocked = false;
 
-            const rankBefore = getPlayerRankPosition(state.advantagePoints);
-            const ptsBefore = state.advantagePoints;
+            const ptsBefore = Number(state.advantagePoints) || 0;
+            const rivalsAheadBefore = state.rivals.filter(r => Number(r.pts) > ptsBefore).length;
+            const rankBefore = rivalsAheadBefore + 1;
 
             // Zadania tygodniowe wpłacają monety od razu po oznaczeniu jako wykonane.
             // Tutaj tylko uwzględniamy te wpłaty w raporcie dnia — nie dodajemy ich ponownie do skarbca.
@@ -3212,12 +3371,13 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                     addLog(`RESET SERII: Utracono ciągłość w kategorii ${catKey.toUpperCase()}.`, "danger");
                 }
 
-                habitsInCat.forEach(h => h.status = 'pending');
+                habitsInCat.forEach(h => { h.status = 'pending'; delete h.failurePreviousStatus; });
             });
 
             // Główne Kajdany i tygodniowe zadanie Woli korzystają z tego samego wyniku.
             // End of Day potwierdza jeden czysty dzień, o ile dziś nie zapisano naruszenia.
-            const mainCleanDayRecorded = recordMainShackleCleanDay(freedomDateKey());
+            const mainCleanDayRecorded = recordMainShackleCleanDay(todayCycleKey);
+            const otherFreedomPayouts = recordOtherShackleCleanDays(todayCycleKey);
 
             if (autoFailedTasks.length > 0) {
                 addLog(`⚠️ KARA ZA ZANIECHANIE: Niezrobione zadania (${autoFailedTasks.join(', ')}) rozliczono jako porażkę!`, "danger");
@@ -3259,8 +3419,10 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
             }
 
             state.advantagePoints = Math.max(0, state.advantagePoints + advantageDelta);
-            const rankAfter = getPlayerRankPosition(state.advantagePoints);
+            const rivalsAheadAfter = state.rivals.filter(r => Number(r.pts) > Number(state.advantagePoints)).length;
+            const rankAfter = rivalsAheadAfter + 1;
             const rankDiff = rankBefore - rankAfter;
+            const peopleDelta = rivalsAheadBefore - rivalsAheadAfter;
 
             const prevIdx = state.urgentQuest ? state.urgentQuest.index : -1;
             state.urgentQuest = pickRandomUrgentQuest(prevIdx);
@@ -3270,11 +3432,6 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
             state.weekDaysCompleted = Math.min(7, (Number(state.weekDaysCompleted) || 0) + 1);
             state.weeklyMissedDaily = (Number(state.weeklyMissedDaily) || 0) + failedDailyCount;
             if (totalTasksCount > 0 && completionRate === 100) state.perfectDays += 1;
-
-            const crowdQuitPercent = completionRate >= 80 ? (78 + Math.floor(Math.random() * 14)) : (42 + Math.floor(Math.random() * 20));
-            const peopleDelta = advantageDelta >= 0
-                ? Math.round((advantageDelta * 32) + (state.level * 10))
-                : -Math.round((Math.abs(advantageDelta) * 28));
 
             const closureQuote = dailyClosingMessages[Math.floor(Math.random() * dailyClosingMessages.length)];
             state.lastReport = {
@@ -3286,6 +3443,7 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                 totalTasksCount,
                 categoryStats: categoryDailyStats,
                 mainCleanDayRecorded,
+                otherFreedomPayouts,
                 autoFailedCount: autoFailedTasks.length,
                 depositedCoinsToday,
                 totalInVault,
@@ -3297,12 +3455,15 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                 rankBefore,
                 rankAfter,
                 rankDiff,
-                crowdQuitPercent,
                 peopleDelta,
+                rivalsAheadBefore,
+                rivalsAheadAfter,
+                rivalPoolSize: state.rivals.length,
                 nextUrgentQuest: state.urgentQuest
             };
 
             state.categoryNotes = { sila: '', intelekt: '', wola: '', finanse: '' };
+            state.lastEndDayDate = todayCycleKey;
             saveStateToCloud();
             render();
             openAdvantageModal();
@@ -3310,7 +3471,12 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
 
         window.resetWeeklyCounters = function() {
             if (state.weekResetLocked) {
-                showNotification('Ten tydzień został już rozliczony. Wykonaj nowe zadanie lub zamknij kolejny dzień przed następnym rozliczeniem.');
+                showNotification('Ten tydzień został już rozliczony. Wykonaj kolejne 7 cykli dnia przed następnym rozliczeniem.');
+                return;
+            }
+            const completedDailyCycles = Math.min(7, Number(state.weekDaysCompleted) || 0);
+            if (completedDailyCycles < 7) {
+                showNotification(`Rozliczenie tygodnia jest dostępne po 7 zamkniętych cyklach dnia. Aktualny postęp: ${completedDailyCycles}/7.`);
                 return;
             }
             const pc = state.pendingCoins || { sila: 0, intelekt: 0, wola: 0, finanse: 0 };
@@ -3343,6 +3509,42 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
             // Pozostałe Kajdany zachowują dotychczasowe rozliczenie pełnych okresów 7-dniowych.
             const mainWolaTask = getMainWolaWeeklyTask();
             const mainWeeklyGoalMet = !!(getActiveMainShackle() && mainWolaTask && (Number(mainWolaTask.weeklyDone) || 0) >= 7);
+
+            // Pucharki tygodniowe rozliczane są osobno: pełny cel = +10 PKT, niepełny = -5 PKT.
+            // Nie wpływają na dzienną skuteczność ani na pucharki przyznawane przy End of Day.
+            const weeklyPucharResults = [];
+            Object.entries(state.habits || {}).forEach(([catKey, list]) => {
+                (list || []).filter(h => h.weeklyTarget && !h.linkedToFreedomMain).forEach(h => {
+                    const done = Math.min(Number(h.weeklyDone) || 0, Number(h.weeklyTarget) || 0);
+                    const target = Number(h.weeklyTarget) || 0;
+                    const delta = target > 0 && done >= target ? 10 : -5;
+                    weeklyPucharResults.push({ category: catKey, name: h.name, done, target, delta });
+                });
+            });
+            if (getActiveMainShackle() && mainWolaTask) {
+                const done = Math.min(7, Number(mainWolaTask.weeklyDone) || 0);
+                weeklyPucharResults.push({ category: 'wola', name: 'Dzień bez naruszenia Głównych Kajdan', done, target: 7, delta: done >= 7 ? 10 : -5 });
+            }
+            const weeklyPucharBefore = Number(state.advantagePoints) || 0;
+            const weeklyPucharRequestedDelta = weeklyPucharResults.reduce((sum, item) => sum + item.delta, 0);
+            state.advantagePoints = Math.max(0, weeklyPucharBefore + weeklyPucharRequestedDelta);
+            const weeklyPucharAppliedDelta = state.advantagePoints - weeklyPucharBefore;
+            if (weeklyPucharResults.length) {
+                addLog(`PUCHARY TYGODNIOWE: ${weeklyPucharAppliedDelta >= 0 ? '+' : ''}${weeklyPucharAppliedDelta} PKT po rozliczeniu ${weeklyPucharResults.length} celów tygodniowych.`, weeklyPucharAppliedDelta >= 0 ? 'success' : 'danger');
+            }
+            const weeklyPucharRowsHtml = weeklyPucharResults.length ? weeklyPucharResults.map(item => `
+                <div class="flex justify-between items-center gap-2 text-[11px] border-b border-edge/70 pb-1.5">
+                    <span class="text-slate-300">${escapeFreedomHtml(item.name)}: ${item.done}/${item.target}</span>
+                    <strong class="${item.delta >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${item.delta > 0 ? '+' : ''}${item.delta} PKT</strong>
+                </div>
+            `).join('') : '<div class="text-[11px] text-slate-500">Brak aktywnych celów tygodniowych.</div>';
+            const weeklyPucharSummaryHtml = `
+                <div class="p-3 rounded border border-sky-500/30 bg-sky-950/10 space-y-2">
+                    <div class="text-[10px] font-bold text-sky-300 tracking-wider">PUCHARY ZA ZADANIA TYGODNIOWE</div>
+                    ${weeklyPucharRowsHtml}
+                    <div class="pt-1 border-t border-edge flex justify-between text-[11px] font-bold"><span class="text-slate-300">ZMIANA TYGODNIOWA</span><span class="${weeklyPucharAppliedDelta >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${weeklyPucharAppliedDelta > 0 ? '+' : ''}${weeklyPucharAppliedDelta} PKT</span></div>
+                    <div class="text-[10px] text-slate-500">Zaliczenie pełnego celu (np. 3/3) daje +10 PKT; nieosiągnięcie celu daje −5 PKT. Wynik nie spada poniżej 0. To rozliczenie jest oddzielne od dziennych pucharów.</div>
+                </div>`;
             const freedomSettlement = settleFreedomWeek(Date.now(), mainWeeklyGoalMet);
 
             // Rozliczenie każdego skarbca osobno:
@@ -3399,7 +3601,11 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
 
             Object.keys(state.habits).forEach(catKey => {
                 state.habits[catKey].forEach(h => {
-                    if (h.weeklyTarget) h.weeklyDone = 0;
+                    if (h.weeklyTarget) {
+                        h.weeklyDone = 0;
+                        h.weeklySessionDates = [];
+                        h.status = 'pending';
+                    }
                 });
             });
 
@@ -3407,6 +3613,7 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
             if (state.level >= 7 && state.weeklyBoss) {
                 const oldBossName = state.weeklyBoss.name;
                 const oldBossDefeated = state.weeklyBoss.defeated;
+                const oldBossProgressNote = String(state.weeklyBoss.progressNote || '').trim();
                 if (!oldBossDefeated) {
                     adjustXP(-10);
                     state.advantagePoints = Math.max(0, state.advantagePoints - 25);
@@ -3420,6 +3627,7 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                     <div class="p-3 rounded bg-obsidian/90 border border-rose-500/30 space-y-1">
                         <div class="text-[10px] text-rose-400 font-bold uppercase">👹 STATUS LOŻY BOSSA:</div>
                         <div class="text-slate-300">Poprzedni Boss: <strong>${oldBossName}</strong> — ${oldBossDefeated ? '<span class="text-emerald-400 font-bold">POKONANY ✓</span>' : '<span class="text-rose-400 font-bold">NIEPOKONANY (Kara: -10 XP)</span>'}</div>
+                        ${oldBossProgressNote ? `<div class="text-[11px] text-slate-300">Twój zapisany wynik: <span class="text-amber-300">${oldBossProgressNote.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}</span></div>` : ''}
                         <div class="text-sky-300">Nowy Boss na ten tydzień: <strong>${state.weeklyBoss.name}</strong></div>
                     </div>
                 `;
@@ -3463,7 +3671,7 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
             const freedomSummaryHtml = `
                 <div class="p-3 rounded border border-violet-500/40 bg-violet-950/15 space-y-2">
                     <div class="text-violet-200 font-bold">⛓ ROZLICZENIE PROTOKOŁU WOLNOŚCI</div>
-                    <div class="text-[10px] text-slate-400">Główne Kajdany otrzymują +10 AURY wyłącznie przy zaliczeniu 7/7 w zadaniu tygodniowym Woli. Licznik Woli i rozliczenie Głównych Kajdan są wspólne. Pozostałe Kajdany zachowują rozliczenie pełnych okresów 7-dniowych.</div>
+                    <div class="text-[10px] text-slate-400">Główne Kajdany otrzymują +10 AURY dopiero przy „Nowy Tydzień” po zaliczeniu 7/7 Woli. Ważne i Poboczne Kajdany wypłacają +5 / +3 AURY natychmiast po własnych 7/7 czystych dniach.</div>
                     ${freedomRowsHtml}
                     <div class="border-t border-violet-500/20 pt-2 flex justify-between"><span class="text-slate-300">ŁĄCZNIE PRZYZNANO</span><strong class="text-violet-200">+${totalFreedomPaid} WOLNOŚCI</strong></div>
                     <div class="text-[10px] text-slate-500">Bieżący wynik Wolności: ${Number(state.freedom?.score) || 0} · Ranga: ${freedomRank(state.freedom?.score || 0)}</div>
@@ -3475,6 +3683,7 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                     <div class="text-[11px] text-slate-300">Zadania codzienne: ${weeklyAudit.missedDaily}/${weeklyAudit.dailyExpected} pominiętych. Sesje tygodniowe: ${weeklyAudit.missedWeekly}/${weeklyAudit.weeklyExpected} pominiętych. Dopuszczalny limit: 12.</div>
                     ${consequenceTriggered ? `<div class="border-t border-rose-500/20 pt-2 text-xs text-rose-200">PRÓG PRZEKROCZONY. Aktywowano konsekwencję: <strong>${triggeredPenalty.text}</strong><div class="text-[10px] text-rose-300/80 mt-1">Wykonaj ją w bezpiecznym, rozsądnym zakresie i potwierdź w panelu audytu.</div></div>` : '<div class="text-[11px] text-emerald-300">Limit nie został przekroczony. Dodatkowa konsekwencja nie została uruchomiona.</div>'}
                 </div>
+                ${weeklyPucharSummaryHtml}
                 <div class="bg-obsidian/90 p-4 rounded border border-edge space-y-3">
                     ${payoutRowsHtml}
 
@@ -3586,8 +3795,10 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                     rankMovementText = `<span class="text-rose-400 font-bold">▼ Spadek o ${Math.abs(rep.rankDiff)} miejsc (#${rep.rankBefore} ➔ #${rep.rankAfter})</span>`;
                 }
 
-                const peopleLabel = rep.peopleDelta >= 0 ? 'WYPRZEDZONE JEDNOSTKI DZISIAJ:' : 'OSOBY, KTÓRE CIĘ WYPRZEDZIŁY:';
-                const peopleValue = rep.peopleDelta >= 0 ? `+${rep.peopleDelta} osób` : `${Math.abs(rep.peopleDelta)} osób`;
+                const peopleLabel = rep.peopleDelta > 0
+                    ? 'RYWALE WYPRZEDZENI DZISIAJ (NETTO):'
+                    : rep.peopleDelta < 0 ? 'RYWALE, KTÓRZY WYSUNĘLI SIĘ PRZED CIEBIE (NETTO):' : 'ZMIANA POZYCJI WŚRÓD RYWALI:';
+                const peopleValue = rep.peopleDelta > 0 ? `+${rep.peopleDelta} osób` : rep.peopleDelta < 0 ? `${Math.abs(rep.peopleDelta)} osób` : '0 osób';
 
                 const depositedTodayVal = rep.depositedCoinsToday !== undefined ? rep.depositedCoinsToday : 0;
                 const vaultTotalVal = rep.totalInVault !== undefined ? rep.totalInVault : getTotalPendingCoins();
@@ -3595,7 +3806,7 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                 content.innerHTML = `
                     <div class="bg-obsidian/90 p-4 rounded border border-edge space-y-2.5">
                         <div class="flex justify-between items-center border-b border-edge pb-2">
-                            <span class="text-slate-400">SKUTECZNOŚĆ CYKLU #${rep.dayNumber}:</span>
+                            <span class="text-slate-400">SKUTECZNOŚĆ CYKLU DZIENNEGO #${rep.dayNumber}:</span>
                             <span class="text-base font-bold ${rep.completionRate === 100 ? 'text-emerald-400' : 'text-sky-300'}">${rep.completionRate}% (${rep.completedTasksCount}/${rep.totalTasksCount})</span>
                         </div>
                         <div class="flex justify-between items-center">
@@ -3612,12 +3823,9 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                         </div>
                         <div class="flex justify-between items-center">
                             <span class="text-slate-400">${peopleLabel}</span>
-                            <span class="${deltaColor} font-bold">${peopleValue}</span>
+                            <span class="${rep.peopleDelta === 0 ? 'text-slate-300' : rep.peopleDelta > 0 ? 'text-emerald-400' : 'text-rose-400'} font-bold">${peopleValue}</span>
                         </div>
-                        <div class="flex justify-between items-center">
-                            <span class="text-slate-400">ODSETEK TŁUMU, KTÓRY ODPUŚCIŁ:</span>
-                            <span class="text-slate-300 font-semibold">${rep.crowdQuitPercent}% populacji</span>
-                        </div>
+                        <div class="text-[10px] text-slate-500 border-t border-edge pt-2">Porównanie oparte na rzeczywistych punktach ${rep.rivalPoolSize || 99} symulowanych rywali przed i po aktualizacji dzisiejszego wyniku. Nie jest to szacunek całej populacji.</div>
                         ${rep.perfectBoostEarned > 0 ? `
                         <div class="flex justify-between items-center pt-2 border-t border-edge">
                             <span class="text-slate-400">REZONANS ABSOLUTNY 100% ZADAŃ CODZIENNYCH:</span>
@@ -3660,6 +3868,7 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                 advantagePoints: 100,
                 rivals: JSON.parse(JSON.stringify(rankingRivals)),
                 daysCompleted: 0, perfectDays: 0,
+                lastEndDayDate: null,
                 weekResetLocked: false,
                 weeklySessionDepositsMigrated: true,
                 habits: JSON.parse(JSON.stringify(initialHabits)),
