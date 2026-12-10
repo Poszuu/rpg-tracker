@@ -1691,6 +1691,7 @@
             daysCompleted: 0, perfectDays: 0,
             lastEndDayDate: null,
             weekResetLocked: false,
+            levelRewardHighWater: 1,
             weeklySessionDepositsMigrated: true,
             weeklySessionDepositLedger: [],
             habits: JSON.parse(JSON.stringify(initialHabits)),
@@ -2397,6 +2398,7 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                         ...state,
                         ...cloudData,
                         coins: cloudData.coins || 0,
+                        levelRewardHighWater: Math.max(Number(cloudData.levelRewardHighWater) || 0, Number(cloudData.level) || 1),
                         pendingCoins: { sila: 0, intelekt: 0, wola: 0, finanse: 0, ...(cloudData.pendingCoins || {}) },
                         freedom: normalizeFreedomState(cloudData.freedom),
                         advantagePoints: cloudData.advantagePoints !== undefined ? cloudData.advantagePoints : 100,
@@ -2469,7 +2471,8 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                         daysCompleted: 0, perfectDays: 0,
                         lastEndDayDate: null,
                         weekResetLocked: false,
-                        weeklySessionDepositsMigrated: true,
+                        levelRewardHighWater: 1,
+            weeklySessionDepositsMigrated: true,
                         weeklySessionDepositLedger: [],
                         habits: JSON.parse(JSON.stringify(initialHabits)),
                         weeklyBoss: null,
@@ -2525,7 +2528,7 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
         function renderCategoryNotes() {
             const notes = state.categoryNotes || {};
             const financeTask = (state.habits?.finanse || []).find(item => item.id === 'finanse_praca');
-            const financeResolved = !!(financeTask && (financeTask.status === 'done' || financeTask.status === 'failed'));
+            const financeResolved = !!(financeTask && ((financeTask.weeklySessionDates || []).includes(freedomDateKey()) && state.lastEndDayDate !== freedomDateKey() || financeTask.status === 'failed'));
             const financeCard = document.getElementById('finance-note-card');
             if (financeCard) financeCard.classList.toggle('hidden', !financeResolved);
             for (const key of Object.keys(categoryNoteLabels)) {
@@ -2636,8 +2639,7 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
         }
 
         function calculateDailyDepositForCategory(catKey) {
-            if (!areDailyTasksInCategoryComplete(catKey)) return 0;
-            const dailyList = state.habits[catKey].filter(h => !h.weeklyTarget && !h.linkedToFreedomMain);
+            const dailyList = state.habits[catKey].filter(h => !h.weeklyTarget && !h.linkedToFreedomMain && h.status === 'done');
             const xpSum = dailyList.reduce((acc, h) => acc + (Number(h.xpValue) || 0), 0);
             return xpSum * 2;
         }
@@ -3214,7 +3216,8 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
                     const doneCount = Math.min(Number(habit.weeklyDone) || 0, Number(habit.weeklyTarget) || 0);
                     const targetCount = Number(habit.weeklyTarget) || 0;
                     const sessionDates = Array.isArray(habit.weeklySessionDates) ? habit.weeklySessionDates : [];
-                    const doneToday = sessionDates.includes(freedomDateKey());
+                    const dayClosed = state.lastEndDayDate === freedomDateKey();
+                    const doneToday = !dayClosed && sessionDates.includes(freedomDateKey());
                     const weeklyComplete = doneCount >= targetCount;
                     const weeklyCard = document.createElement('div');
                     weeklyCard.className = `flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded border ${weeklyComplete ? 'bg-emerald-950/20 border-emerald-500/40' : 'bg-obsidian/80 border-sky-500/30'}`;
@@ -3225,10 +3228,10 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
                                 <span class="ml-2 px-2 py-0.5 text-[10px] font-tech rounded border ${weeklyComplete ? 'text-emerald-300 border-emerald-500/40 bg-emerald-950/40' : 'text-sky-300 border-sky-500/30 bg-sky-950/30'}">TYDZIEŃ: ${doneCount}/${targetCount} ${weeklyComplete ? '✓ CEL OSIĄGNIĘTY' : ''}</span>
                             </div>
                             <div class="text-[10px] font-tech text-slate-500 mt-1">+${habit.xpValue} XP za sesję; +${getWeeklyCoinDeposit(habit)} ₵ trafia do skarbca przy End of Day. Jedno zaliczenie dziennie; wypłata i pucharki przy „Nowy Tydzień”.</div>
-                            <div class="text-[10px] font-tech mt-1 ${doneToday ? 'text-emerald-300' : 'text-slate-600'}">${doneToday ? 'Dzisiejsza sesja została zaliczona — możesz ją cofnąć.' : 'Dzisiejsza sesja nie została jeszcze zaliczona.'}</div>
+                            <div class="text-[10px] font-tech mt-1 ${doneToday ? 'text-emerald-300' : 'text-slate-600'}">${dayClosed ? 'Dzień zamknięty. Następna sesja dostępna jutro.' : doneToday ? 'Dzisiejsza sesja została zaliczona — możesz ją cofnąć.' : 'Dzisiejsza sesja nie została jeszcze zaliczona.'}</div>
                         </div>
                         <div class="flex items-center gap-2 font-tech text-[10px] shrink-0">
-                            <button type="button" onclick="playAudioClick(); window.markWeeklySessionDone('${catKey}', '${habit.id}')" ${doneToday || weeklyComplete ? 'disabled' : ''} class="px-3 py-2 rounded border ${doneToday || weeklyComplete ? 'bg-panel text-slate-600 border-edge cursor-not-allowed' : 'bg-emerald-950/30 hover:bg-emerald-900/50 text-emerald-300 border-emerald-500/40'}">✓ ZALICZ SESJĘ</button>
+                            <button type="button" onclick="playAudioClick(); window.markWeeklySessionDone('${catKey}', '${habit.id}')" ${dayClosed || doneToday || weeklyComplete ? 'disabled' : ''} class="px-3 py-2 rounded border ${dayClosed || doneToday || weeklyComplete ? 'bg-panel text-slate-600 border-edge cursor-not-allowed' : 'bg-emerald-950/30 hover:bg-emerald-900/50 text-emerald-300 border-emerald-500/40'}">✓ ZALICZ SESJĘ</button>
                             <button type="button" onclick="playAudioClick(); window.undoWeeklySessionToday('${catKey}', '${habit.id}')" ${!doneToday ? 'disabled' : ''} class="px-3 py-2 rounded border ${doneToday ? 'bg-rose-950/20 hover:bg-rose-900/40 text-rose-300 border-rose-500/40' : 'bg-panel text-slate-600 border-edge cursor-not-allowed'}">COFNIJ DZISIEJSZĄ</button>
                         </div>
                     `;
@@ -3257,7 +3260,7 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
                             <span class="mx-1 text-slate-700">|</span>
                             Kara: <span class="text-rose-400/90">-${habit.xpValue} XP</span>
                             <span class="mx-1 text-slate-700">|</span>
-                            Wkład do dziennego depozytu: <span class="text-amber-300/80">+${(Number(habit.xpValue) || 0) * 2} ₵</span> (po wykonaniu wszystkich zadań codziennych w kategorii)
+                            Wkład do dziennego depozytu: <span class="text-amber-300/80">+${(Number(habit.xpValue) || 0) * 2} ₵</span> (za wykonanie tego zadania przy End of Day)
                         </div>
                     </div>
                     <div class="flex items-center gap-2 font-tech text-xs shrink-0">
@@ -3276,6 +3279,7 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
         }
 
         window.markWeeklySessionDone = function(catKey, habitId) {
+            if (state.lastEndDayDate === freedomDateKey()) return showNotification('Dzień zamknięty. Kolejne zadania dostępne jutro.');
             const habit = state.habits?.[catKey]?.find(h => h.id === habitId && h.weeklyTarget);
             if (!habit) return;
             const today = freedomDateKey();
@@ -3297,6 +3301,7 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
         };
 
         window.undoWeeklySessionToday = function(catKey, habitId) {
+            if (state.lastEndDayDate === freedomDateKey()) return showNotification('Dzień zamknięty. Kolejne zadania dostępne jutro.');
             const habit = state.habits?.[catKey]?.find(h => h.id === habitId && h.weeklyTarget);
             if (!habit || !Array.isArray(habit.weeklySessionDates)) return;
             const today = freedomDateKey();
@@ -3319,6 +3324,7 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
         };
 
         window.markHabitDone = function(catKey, habitId) {
+            if (state.lastEndDayDate === freedomDateKey()) return showNotification('Dzień zamknięty. Kolejne zadania dostępne jutro.');
             const habit = state.habits?.[catKey]?.find(h => h.id === habitId);
             if (!habit) return;
             if (habit.linkedToFreedomMain) return showNotification('Ten licznik jest połączony z Głównymi Kajdanami i zalicza dzień automatycznie przy End of Day.');
@@ -3344,6 +3350,7 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
         };
 
         window.markHabitFailed = function(catKey, habitId) {
+            if (state.lastEndDayDate === freedomDateKey()) return showNotification('Dzień zamknięty. Kolejne zadania dostępne jutro.');
             const habit = state.habits?.[catKey]?.find(h => h.id === habitId);
             if (!habit) return;
             if (habit.linkedToFreedomMain) return showNotification('Naruszenie zapisuje się w Protokole Wolności przy Głównych Kajdanach.');
@@ -3372,6 +3379,7 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
         };
 
         function adjustXP(delta) {
+            state.levelRewardHighWater = Math.max(Number(state.levelRewardHighWater) || 0, Number(state.level) || 1);
             state.totalXp = Math.max(0, state.totalXp + delta);
             state.xp += delta;
 
@@ -3379,6 +3387,11 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
             while (state.xp >= currentReq && state.level < 100) {
                 state.xp -= currentReq;
                 state.level++;
+                if (state.level > state.levelRewardHighWater) {
+                    state.coins = (Number(state.coins) || 0) + 30;
+                    state.levelRewardHighWater = state.level;
+                    addLog(`NAGRODA ZA POZIOM ${state.level}: +30 ₵ do portfela.`, 'success');
+                }
                 const newRank = getRank(state.level);
                 playAudioLevelUp();
                 addLog(`🎉 AWANS NA POZIOM ${state.level}! Tytuł: «${newRank}»`, "levelup");
@@ -3421,7 +3434,7 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
                 notesForToday[key] = value.slice(0, 500);
             }
             const financeTaskForNote = (state.habits.finanse || []).find(item => item.id === 'finanse_praca');
-            const financeTaskResolved = !!(financeTaskForNote && (financeTaskForNote.status === 'done' || financeTaskForNote.status === 'failed'));
+            const financeTaskResolved = !!(financeTaskForNote && ((financeTaskForNote.weeklySessionDates || []).includes(freedomDateKey()) && state.lastEndDayDate !== freedomDateKey() || financeTaskForNote.status === 'failed'));
             if (financeTaskResolved) {
                 const financeField = document.getElementById('note-finanse');
                 const financeValue = String(financeField ? financeField.value : ((state.categoryNotes || {}).finanse || '')).trim();
@@ -3455,21 +3468,17 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
             // Daty sesji są źródłem prawdy; ledger chroni przed podwójną wpłatą i obsługuje profile ze starszej wersji.
             if (!Array.isArray(state.weeklySessionDepositLedger)) state.weeklySessionDepositLedger = [];
             Object.entries(state.habits || {}).forEach(([catKey, list]) => {
-                const weeklySessionsToday = (list || []).filter(h =>
-                    h.weeklyTarget && !h.linkedToFreedomMain && Array.isArray(h.weeklySessionDates) && h.weeklySessionDates.includes(todayCycleKey)
-                );
-                weeklySessionsToday.forEach(habit => {
+                (list || []).filter(h => h.weeklyTarget && !h.linkedToFreedomMain).forEach(habit => {
                     const deposit = getWeeklyCoinDeposit(habit);
                     if (deposit <= 0) return;
-                    const depositKey = getWeeklySessionDepositKey(catKey, habit.id, todayCycleKey);
-                    const alreadyDeposited = state.weeklySessionDepositLedger.includes(depositKey);
-                    if (!alreadyDeposited) {
+                    [...new Set(habit.weeklySessionDates || [])].filter(date => date <= todayCycleKey).forEach(date => {
+                        const key = getWeeklySessionDepositKey(catKey, habit.id, date);
+                        if (state.weeklySessionDepositLedger.includes(key)) return;
                         state.pendingCoins[catKey] = (Number(state.pendingCoins[catKey]) || 0) + deposit;
-                        state.weeklySessionDepositLedger.push(depositKey);
-                    }
-                    // Raport pokazuje wartość sesji także dla starszych profili, gdzie środki trafiły do skarbca wcześniej.
-                    depositedCoinsToday += deposit;
-                    depositedBreakdown.push(`${catKey.toUpperCase()} +${deposit} ₵ (${habit.name}${alreadyDeposited ? ' — wpłata była już zaksięgowana' : ''})`);
+                        state.weeklySessionDepositLedger.push(key);
+                        depositedCoinsToday += deposit;
+                        depositedBreakdown.push(`${catKey.toUpperCase()} +${deposit} ₵ (${habit.name}, ${date})`);
+                    });
                 });
             });
 
@@ -3518,7 +3527,7 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
 
                 const dayDeposit = calculateDailyDepositForCategory(catKey);
                 if (dayDeposit > 0) {
-                    state.pendingCoins[catKey] = (state.pendingCoins[catKey] || 0) + dayDeposit;
+                    state.pendingCoins[catKey] = (Number(state.pendingCoins[catKey]) || 0) + dayDeposit;
                     depositedCoinsToday += dayDeposit;
                     depositedBreakdown.push(`${catKey.toUpperCase()} +${dayDeposit} ₵`);
                 }
@@ -4040,7 +4049,8 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
                 daysCompleted: 0, perfectDays: 0,
                 lastEndDayDate: null,
                 weekResetLocked: false,
-                weeklySessionDepositsMigrated: true,
+                levelRewardHighWater: 1,
+            weeklySessionDepositsMigrated: true,
                 weeklySessionDepositLedger: [],
                 habits: JSON.parse(JSON.stringify(initialHabits)),
                 weeklyBoss: null,
@@ -4084,7 +4094,14 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
 
         window.closeNotification = function() { document.getElementById('system-notification').classList.add('hidden'); };
 
-        window.onload = function() { setupCloudSync(); };
+        window.onload = function() {
+            setupCloudSync();
+            let renderedDate = freedomDateKey();
+            setInterval(() => {
+                const date = freedomDateKey();
+                if (date !== renderedDate) { renderedDate = date; render(); }
+            }, 1000);
+        };
     </script>
 </body>
 </html>
