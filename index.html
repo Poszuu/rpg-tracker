@@ -1766,6 +1766,16 @@
             return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
         }
 
+        // Po zamknięciu dnia zadania można przygotowywać na kolejny dzień.
+        // End of Day oraz AURA nadal korzystają z rzeczywistej daty.
+        function taskCycleDateKey() {
+            const today = freedomDateKey();
+            if (state.lastEndDayDate !== today) return today;
+            const next = new Date();
+            next.setDate(next.getDate() + 1);
+            return freedomDateKey(next);
+        }
+
         function freedomRank(score) {
             const value = Number(score) || 0;
             if (value <= -75) return 'U P A D E K';
@@ -2528,7 +2538,7 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
         function renderCategoryNotes() {
             const notes = state.categoryNotes || {};
             const financeTask = (state.habits?.finanse || []).find(item => item.id === 'finanse_praca');
-            const financeResolved = !!(financeTask && ((financeTask.weeklySessionDates || []).includes(freedomDateKey()) && state.lastEndDayDate !== freedomDateKey() || financeTask.status === 'failed'));
+            const financeResolved = !!(financeTask && ((financeTask.weeklySessionDates || []).includes(taskCycleDateKey()) || financeTask.status === 'failed'));
             const financeCard = document.getElementById('finance-note-card');
             if (financeCard) financeCard.classList.toggle('hidden', !financeResolved);
             for (const key of Object.keys(categoryNoteLabels)) {
@@ -3216,8 +3226,7 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
                     const doneCount = Math.min(Number(habit.weeklyDone) || 0, Number(habit.weeklyTarget) || 0);
                     const targetCount = Number(habit.weeklyTarget) || 0;
                     const sessionDates = Array.isArray(habit.weeklySessionDates) ? habit.weeklySessionDates : [];
-                    const dayClosed = state.lastEndDayDate === freedomDateKey();
-                    const doneToday = !dayClosed && sessionDates.includes(freedomDateKey());
+                    const doneToday = sessionDates.includes(taskCycleDateKey());
                     const weeklyComplete = doneCount >= targetCount;
                     const weeklyCard = document.createElement('div');
                     weeklyCard.className = `flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded border ${weeklyComplete ? 'bg-emerald-950/20 border-emerald-500/40' : 'bg-obsidian/80 border-sky-500/30'}`;
@@ -3228,10 +3237,10 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
                                 <span class="ml-2 px-2 py-0.5 text-[10px] font-tech rounded border ${weeklyComplete ? 'text-emerald-300 border-emerald-500/40 bg-emerald-950/40' : 'text-sky-300 border-sky-500/30 bg-sky-950/30'}">TYDZIEŃ: ${doneCount}/${targetCount} ${weeklyComplete ? '✓ CEL OSIĄGNIĘTY' : ''}</span>
                             </div>
                             <div class="text-[10px] font-tech text-slate-500 mt-1">+${habit.xpValue} XP za sesję; +${getWeeklyCoinDeposit(habit)} ₵ trafia do skarbca przy End of Day. Jedno zaliczenie dziennie; wypłata i pucharki przy „Nowy Tydzień”.</div>
-                            <div class="text-[10px] font-tech mt-1 ${doneToday ? 'text-emerald-300' : 'text-slate-600'}">${dayClosed ? 'Dzień zamknięty. Następna sesja dostępna jutro.' : doneToday ? 'Dzisiejsza sesja została zaliczona — możesz ją cofnąć.' : 'Dzisiejsza sesja nie została jeszcze zaliczona.'}</div>
+                            <div class="text-[10px] font-tech mt-1 ${doneToday ? 'text-emerald-300' : 'text-slate-600'}">${doneToday ? 'Dzisiejsza sesja została zaliczona — możesz ją cofnąć.' : 'Dzisiejsza sesja nie została jeszcze zaliczona.'}</div>
                         </div>
                         <div class="flex items-center gap-2 font-tech text-[10px] shrink-0">
-                            <button type="button" onclick="playAudioClick(); window.markWeeklySessionDone('${catKey}', '${habit.id}')" ${dayClosed || doneToday || weeklyComplete ? 'disabled' : ''} class="px-3 py-2 rounded border ${dayClosed || doneToday || weeklyComplete ? 'bg-panel text-slate-600 border-edge cursor-not-allowed' : 'bg-emerald-950/30 hover:bg-emerald-900/50 text-emerald-300 border-emerald-500/40'}">✓ ZALICZ SESJĘ</button>
+                            <button type="button" onclick="playAudioClick(); window.markWeeklySessionDone('${catKey}', '${habit.id}')" ${doneToday || weeklyComplete ? 'disabled' : ''} class="px-3 py-2 rounded border ${doneToday || weeklyComplete ? 'bg-panel text-slate-600 border-edge cursor-not-allowed' : 'bg-emerald-950/30 hover:bg-emerald-900/50 text-emerald-300 border-emerald-500/40'}">✓ ZALICZ SESJĘ</button>
                             <button type="button" onclick="playAudioClick(); window.undoWeeklySessionToday('${catKey}', '${habit.id}')" ${!doneToday ? 'disabled' : ''} class="px-3 py-2 rounded border ${doneToday ? 'bg-rose-950/20 hover:bg-rose-900/40 text-rose-300 border-rose-500/40' : 'bg-panel text-slate-600 border-edge cursor-not-allowed'}">COFNIJ DZISIEJSZĄ</button>
                         </div>
                     `;
@@ -3279,10 +3288,9 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
         }
 
         window.markWeeklySessionDone = function(catKey, habitId) {
-            if (state.lastEndDayDate === freedomDateKey()) return showNotification('Dzień zamknięty. Kolejne zadania dostępne jutro.');
             const habit = state.habits?.[catKey]?.find(h => h.id === habitId && h.weeklyTarget);
             if (!habit) return;
-            const today = freedomDateKey();
+            const today = taskCycleDateKey();
             if (!Array.isArray(habit.weeklySessionDates)) habit.weeklySessionDates = [];
             if (habit.weeklySessionDates.includes(today)) return showNotification('Dzisiejsza sesja została już zaliczona. Możesz ją cofnąć, ale nie naliczać drugi raz.');
             const target = Math.max(1, Number(habit.weeklyTarget) || 1);
@@ -3301,10 +3309,9 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
         };
 
         window.undoWeeklySessionToday = function(catKey, habitId) {
-            if (state.lastEndDayDate === freedomDateKey()) return showNotification('Dzień zamknięty. Kolejne zadania dostępne jutro.');
             const habit = state.habits?.[catKey]?.find(h => h.id === habitId && h.weeklyTarget);
             if (!habit || !Array.isArray(habit.weeklySessionDates)) return;
-            const today = freedomDateKey();
+            const today = taskCycleDateKey();
             const index = habit.weeklySessionDates.indexOf(today);
             if (index < 0) return showNotification('Brak dzisiejszej sesji do cofnięcia.');
             habit.weeklySessionDates.splice(index, 1);
@@ -3324,7 +3331,6 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
         };
 
         window.markHabitDone = function(catKey, habitId) {
-            if (state.lastEndDayDate === freedomDateKey()) return showNotification('Dzień zamknięty. Kolejne zadania dostępne jutro.');
             const habit = state.habits?.[catKey]?.find(h => h.id === habitId);
             if (!habit) return;
             if (habit.linkedToFreedomMain) return showNotification('Ten licznik jest połączony z Głównymi Kajdanami i zalicza dzień automatycznie przy End of Day.');
@@ -3350,7 +3356,6 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
         };
 
         window.markHabitFailed = function(catKey, habitId) {
-            if (state.lastEndDayDate === freedomDateKey()) return showNotification('Dzień zamknięty. Kolejne zadania dostępne jutro.');
             const habit = state.habits?.[catKey]?.find(h => h.id === habitId);
             if (!habit) return;
             if (habit.linkedToFreedomMain) return showNotification('Naruszenie zapisuje się w Protokole Wolności przy Głównych Kajdanach.');
@@ -3646,6 +3651,9 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
             if (state.weekResetLocked) {
                 showNotification('Ten tydzień został już rozliczony. Wykonaj kolejne 7 cykli dnia przed następnym rozliczeniem.');
                 return;
+            }
+            if (Object.values(state.habits || {}).flat().some(h => h.weeklyTarget && (h.weeklySessionDates || []).some(date => date > freedomDateKey()))) {
+                return showNotification('Przed rozliczeniem tygodnia cofnij sesje zaliczone na kolejny dzień, a następnie zalicz je w nowym tygodniu.');
             }
             const completedDailyCycles = Math.min(7, Number(state.weekDaysCompleted) || 0);
             if (completedDailyCycles < 7) {
