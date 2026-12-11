@@ -367,6 +367,13 @@
                     <span class="text-[10px] font-tech text-violet-300 px-2 py-1 bg-violet-950/30 rounded border border-violet-500/30">SAMOSTANOWIENIE // KONTROLA IMPULSÓW</span>
                 </div>
 
+                <div id="freedom-delete-shackle">
+                    <details class="rounded border border-rose-500/45 bg-rose-950/20 p-3">
+                        <summary class="cursor-pointer font-tech font-bold text-sm text-rose-200">Usuń jedne kajdany</summary>
+                        <p class="mt-2 text-xs text-slate-300">Lista kajdan pojawi się po wczytaniu profilu. Jeśli się nie pojawia, otwórz pobrany plik w przeglądarce z dostępem do internetu i sprawdź połączenie z profilem.</p>
+                    </details>
+                </div>
+
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <div class="bg-obsidian/80 border border-violet-500/30 rounded p-3">
                         <div class="text-[10px] text-slate-500 font-tech">WYNIK WOLNOŚCI</div>
@@ -468,6 +475,35 @@
                     <div class="text-[10px] text-slate-300 font-tech">Wynik Wolności spadł poniżej -30. Nie można odzyskać utraconego postępu skrótami. Rozpocznij od pełnych, kolejnych 7 dni przestrzegania aktywnych Kajdan.</div>
                 </div>
             </section>
+            <!-- MODUŁ: ŚWIADOME ŚNIENIE (LVL 15+) -->
+            <section class="system-window system-window-dream rounded-lg p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-3.5 border-b border-edge pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2 h-2 rotate-45 bg-emerald-400 inline-block"></span>
+                        <h2 class="text-emerald-300 font-anime font-bold text-xl tracking-wider uppercase">
+                            MODUŁ: ŚWIADOME ŚNIENIE
+                        </h2>
+                        <span class="text-[10px] font-tech text-emerald-300 px-2 py-0.5 bg-emerald-950/40 rounded border border-emerald-500/30">ŚWIADOME ŚNIENIE</span>
+                    </div>
+                    <span id="dream-badge" class="text-[11px] font-tech px-2.5 py-1 rounded bg-obsidian text-slate-400 border border-edge">
+                        🔒 WYMAGANY POZIOM 15
+                    </span>
+                </div>
+
+                <!-- Widok zablokowany (Poziom < 15) -->
+                <div id="dream-locked" class="py-4 text-center font-tech space-y-1 bg-obsidian/50 rounded border border-edge/60">
+                    <div class="text-slate-300 text-xs tracking-wider">[DOSTĘP ZABLOKOWANY — WYMAGANY POZIOM 15]</div>
+                    <div class="text-[11px] text-slate-500 max-w-lg mx-auto">
+                        Po osiągnięciu Poziomu 15 system odblokuje moduł poświęcony świadomemu śnieniu i pracy ze snem.
+                    </div>
+                </div>
+
+                <!-- Widok odblokowany (Poziom >= 15) -->
+                <div id="dream-unlocked" class="hidden bg-obsidian/85 p-4 rounded border border-emerald-500/30 font-tech text-xs text-center text-emerald-300">
+                    MODUŁ ŚWIADOMEGO ŚNIENIA ODBLOKOWANY
+                </div>
+            </section>
+
             <!-- PROTOKÓŁ HARDCORE (LVL 25+) -->
             <section class="system-window system-window-hardcore rounded-lg p-5 sm:p-6">
                 <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-4 border-b border-edge pb-3">
@@ -505,6 +541,37 @@
                 </div>
             </section>
 
+            <!-- MODUŁ REZONANSU: PERFEKCYJNY DZIEŃ — 100% ZADAŃ CODZIENNYCH (LVL 30+) -->
+            <section class="system-window system-window-perfect rounded-lg p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-3.5 border-b border-edge pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2 h-2 rotate-45 bg-emerald-400 inline-block"></span>
+                        <h2 class="text-emerald-300 font-anime font-bold text-xl tracking-wider uppercase">
+                            REZONANS ABSOLUTNY [100% ZADAŃ CODZIENNYCH]
+                        </h2>
+                        <span class="text-[10px] font-tech text-emerald-300 px-2 py-0.5 bg-emerald-950/40 rounded border border-emerald-500/30">MNOŻNIK</span>
+                    </div>
+                    <span id="perfect-badge" class="text-[11px] font-tech px-2.5 py-1 rounded bg-obsidian text-slate-400 border border-edge">
+                        🔒 WYMAGANY POZIOM 30
+                    </span>
+                </div>
+
+                <div id="perfect-locked" class="py-4 text-center font-tech space-y-1 bg-obsidian/50 rounded border border-edge/60">
+                    <div class="text-slate-300 text-xs tracking-wider">[DOSTĘP ZABLOKOWANY — WYMAGANY POZIOM 30]</div>
+                    <div class="text-[11px] text-slate-500 max-w-lg mx-auto">
+                        Po osiągnięciu Poziomu 30 odblokujesz pasywny rezonans: każde zamknięcie dnia ze skutecznością 100% w zadaniach codziennych automatycznie wygeneruje bonusowe +2 XP. Zadania tygodniowe nie wpływają na ten wynik.
+                    </div>
+                </div>
+
+                <div id="perfect-unlocked" class="hidden bg-obsidian/85 p-3.5 rounded border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-tech text-xs">
+                    <div>
+                        <div class="text-emerald-300 font-semibold">⚡ Status Dzisiejszego Rezonansu: <span id="perfect-today-counter" class="text-white">0 / 0</span> zadań codziennych</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Gdy zamkniesz dzień z wynikiem 100% zadań codziennych, System dopisze dodatkowe <span class="text-emerald-400 font-bold">+2 XP</span>.</div>
+                    </div>
+                    <span id="perfect-today-status" class="px-2.5 py-1 rounded bg-panel border border-edge text-slate-400 text-[11px] shrink-0">W TOKU</span>
+                </div>
+            </section>
+
             <!-- QUEST: ZMIANA PRACY (LVL 50+) -->
             <section class="system-window system-window-hardcore rounded-lg p-5 sm:p-6">
                 <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-4 border-b border-edge pb-3">
@@ -534,66 +601,6 @@
                         <input type="text" id="work-change-name-input" maxlength="80" placeholder="Nowa nazwa zadania" class="flex-1 bg-panel border border-edge rounded px-3 py-2.5 text-xs font-tech text-slate-200 focus:outline-none focus:border-amber-400/50">
                         <button onclick="playAudioClick(); window.saveWorkChange()" class="bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-500/40 px-4 py-2.5 rounded text-xs font-tech font-semibold transition whitespace-nowrap">Zapisz zmianę</button>
                     </div>
-                </div>
-            </section>
-
-            <!-- MODUŁ: ŚWIADOME ŚNIENIE (LVL 15+) -->
-            <section class="system-window system-window-dream rounded-lg p-5 sm:p-6">
-                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-3.5 border-b border-edge pb-3">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-2 h-2 rotate-45 bg-emerald-400 inline-block"></span>
-                        <h2 class="text-emerald-300 font-anime font-bold text-xl tracking-wider uppercase">
-                            MODUŁ: ŚWIADOME ŚNIENIE
-                        </h2>
-                        <span class="text-[10px] font-tech text-emerald-300 px-2 py-0.5 bg-emerald-950/40 rounded border border-emerald-500/30">ŚWIADOME ŚNIENIE</span>
-                    </div>
-                    <span id="dream-badge" class="text-[11px] font-tech px-2.5 py-1 rounded bg-obsidian text-slate-400 border border-edge">
-                        🔒 WYMAGANY POZIOM 15
-                    </span>
-                </div>
-
-                <!-- Widok zablokowany (Poziom < 15) -->
-                <div id="dream-locked" class="py-4 text-center font-tech space-y-1 bg-obsidian/50 rounded border border-edge/60">
-                    <div class="text-slate-300 text-xs tracking-wider">[DOSTĘP ZABLOKOWANY — WYMAGANY POZIOM 15]</div>
-                    <div class="text-[11px] text-slate-500 max-w-lg mx-auto">
-                        Po osiągnięciu Poziomu 15 system odblokuje moduł poświęcony świadomemu śnieniu i pracy ze snem.
-                    </div>
-                </div>
-
-                <!-- Widok odblokowany (Poziom >= 15) -->
-                <div id="dream-unlocked" class="hidden bg-obsidian/85 p-4 rounded border border-emerald-500/30 font-tech text-xs text-center text-emerald-300">
-                    MODUŁ ŚWIADOMEGO ŚNIENIA ODBLOKOWANY
-                </div>
-            </section>
-
-            <!-- MODUŁ REZONANSU: PERFEKCYJNY DZIEŃ — 100% ZADAŃ CODZIENNYCH (LVL 30+) -->
-            <section class="system-window system-window-perfect rounded-lg p-5 sm:p-6">
-                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-3.5 border-b border-edge pb-3">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-2 h-2 rotate-45 bg-emerald-400 inline-block"></span>
-                        <h2 class="text-emerald-300 font-anime font-bold text-xl tracking-wider uppercase">
-                            REZONANS ABSOLUTNY [100% ZADAŃ CODZIENNYCH]
-                        </h2>
-                        <span class="text-[10px] font-tech text-emerald-300 px-2 py-0.5 bg-emerald-950/40 rounded border border-emerald-500/30">MNOŻNIK</span>
-                    </div>
-                    <span id="perfect-badge" class="text-[11px] font-tech px-2.5 py-1 rounded bg-obsidian text-slate-400 border border-edge">
-                        🔒 WYMAGANY POZIOM 30
-                    </span>
-                </div>
-
-                <div id="perfect-locked" class="py-4 text-center font-tech space-y-1 bg-obsidian/50 rounded border border-edge/60">
-                    <div class="text-slate-300 text-xs tracking-wider">[DOSTĘP ZABLOKOWANY — WYMAGANY POZIOM 30]</div>
-                    <div class="text-[11px] text-slate-500 max-w-lg mx-auto">
-                        Po osiągnięciu Poziomu 30 odblokujesz pasywny rezonans: każde zamknięcie dnia ze skutecznością 100% w zadaniach codziennych automatycznie wygeneruje bonusowe +2 XP. Zadania tygodniowe nie wpływają na ten wynik.
-                    </div>
-                </div>
-
-                <div id="perfect-unlocked" class="hidden bg-obsidian/85 p-3.5 rounded border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-tech text-xs">
-                    <div>
-                        <div class="text-emerald-300 font-semibold">⚡ Status Dzisiejszego Rezonansu: <span id="perfect-today-counter" class="text-white">0 / 0</span> zadań codziennych</div>
-                        <div class="text-[11px] text-slate-400 mt-0.5">Gdy zamkniesz dzień z wynikiem 100% zadań codziennych, System dopisze dodatkowe <span class="text-emerald-400 font-bold">+2 XP</span>.</div>
-                    </div>
-                    <span id="perfect-today-status" class="px-2.5 py-1 rounded bg-panel border border-edge text-slate-400 text-[11px] shrink-0">W TOKU</span>
                 </div>
             </section>
 
@@ -847,7 +854,7 @@
     <!-- Logika Aplikacji i Synchronizacja Firebase Firestore -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // GENERATOR EFEKTÓW DŹWIĘKOWYCH (WEB AUDIO API W STYLU SOLO LEVELING)
         let audioCtx = null;
@@ -1743,9 +1750,11 @@
 
         function normalizeFreedomState(raw) {
             const source = raw && typeof raw === 'object' ? raw : {};
+            const removedShackleId = typeof source.removedShackleId === 'string' ? source.removedShackleId : '';
             return {
                 score: Number.isFinite(Number(source.score)) ? Number(source.score) : 0,
-                shackles: Array.isArray(source.shackles) ? source.shackles.map(item => ({
+                removedShackleId,
+                shackles: Array.isArray(source.shackles) ? source.shackles.filter(item => !removedShackleId || item.id !== removedShackleId).map(item => ({
                     ...item,
                     status: item.status || 'active',
                     type: FREEDOM_TYPE_CONFIG[item.type] ? item.type : 'side',
@@ -2334,6 +2343,90 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
             showNotification('Korekta zastosowana: −6 AURY, Wola 1/7.');
         };
 
+        let freedomDeletionInFlight = false;
+
+        function freedomDeletionPreferredId(shackles) {
+            const matches = shackles.filter(shackle =>
+                String(shackle.name || '').trim().normalize('NFC').toLocaleLowerCase('pl-PL') === 'nienaliczone punkty');
+            return matches.length === 1 ? matches[0].id : '';
+        }
+
+        function removeOneFreedomShackle(freedom, shackleId, confirmedName) {
+            if (!freedom || freedom.removedShackleId || !shackleId || !Array.isArray(freedom.shackles)) return null;
+            const matches = freedom.shackles.filter(shackle => shackle.id === shackleId);
+            if (matches.length !== 1 || matches[0].name !== confirmedName) return null;
+            return {
+                ...freedom,
+                removedShackleId: shackleId,
+                shackles: freedom.shackles.filter(shackle => shackle.id !== shackleId)
+            };
+        }
+
+        function renderFreedomDeletion(shackles) {
+            const host = document.getElementById('freedom-delete-shackle');
+            if (!host) return;
+            if (state.freedom.removedShackleId) { host.innerHTML = ''; return; }
+            if (!shackles.length) {
+                const open = host.querySelector('details')?.open === true ? 'open' : '';
+                host.innerHTML = `<details ${open} class="rounded border border-rose-500/45 bg-rose-950/20 p-3">
+                    <summary class="cursor-pointer font-tech font-bold text-sm text-rose-200">Usuń jedne kajdany</summary>
+                    <p class="mt-2 text-xs text-slate-300">Brak kajdan do usunięcia na wczytanym profilu. Jeśli brakuje też Twoich innych danych, sprawdź nazwę profilu.</p>
+                </details>`;
+                return;
+            }
+            const previous = host.querySelector('select')?.value;
+            const selected = shackles.some(shackle => shackle.id === previous) ? previous : freedomDeletionPreferredId(shackles);
+            const wasOpen = host.querySelector('details')?.open === true;
+            const options = shackles.map(shackle =>
+                `<option value="${escapeFreedomHtml(shackle.id)}" ${selected === shackle.id ? 'selected' : ''}>${escapeFreedomHtml(shackle.name)} · ${escapeFreedomHtml(freedomTypeLabel(shackle.type))} ${shackle.status === 'released' ? '· archiwum' : ''}</option>`).join('');
+            host.innerHTML = `<details ${wasOpen ? 'open' : ''} class="rounded border border-rose-500/45 bg-rose-950/20 p-3">
+                <summary class="cursor-pointer font-tech font-bold text-sm text-rose-200">Usuń jedne kajdany</summary>
+                <form class="mt-2 space-y-2 font-tech" onsubmit="event.preventDefault(); window.deleteSelectedFreedomShackle()">
+                    <p class="text-[11px] text-slate-400">Usunięte kajdany nie będą widoczne ani nie wypłacą AURY. Obecny wynik AURY się nie zmieni. Po usunięciu opcja zniknie.</p>
+                    <label class="block text-[10px] text-slate-300" for="freedom-delete-shackle-select">Wybierz kajdany</label>
+                    <select id="freedom-delete-shackle-select" required class="block w-full bg-panel border border-edge rounded px-2 py-1 text-slate-200 text-xs">
+                        <option value="" ${selected ? '' : 'selected'} disabled>Wybierz jedne kajdany</option>${options}
+                    </select>
+                    <button id="freedom-delete-shackle-button" type="submit" ${freedomDeletionInFlight ? 'disabled' : ''} class="rounded border border-rose-500/40 bg-rose-950/20 px-3 py-1.5 text-[10px] text-rose-300">USUŃ WYBRANE KAJDANY</button>
+                </form>
+            </details>`;
+        }
+
+        window.deleteSelectedFreedomShackle = async function() {
+            if (freedomDeletionInFlight || state.freedom?.removedShackleId) return;
+            const id = document.getElementById('freedom-delete-shackle-select')?.value;
+            const shackle = (state.freedom?.shackles || []).find(item => item.id === id);
+            if (!shackle) return showNotification('Wybierz jedne istniejące kajdany do usunięcia.');
+            if (!db || !profileId || isRemoteUpdate) return showNotification('Poczekaj na połączenie z profilem przed usunięciem kajdan.');
+            if (!window.confirm(`Usunąć kajdany „${shackle.name}” z profilu „${profileId}”? Nie będą już naliczać punktów. Bieżące saldo AURY się nie zmieni.`)) return;
+
+            const deletingProfileId = profileId;
+            const profileRef = doc(db, 'architekt_profiles', deletingProfileId);
+            freedomDeletionInFlight = true;
+            const button = document.getElementById('freedom-delete-shackle-button');
+            if (button) button.disabled = true;
+            try {
+                const updated = await runTransaction(db, async transaction => {
+                    const snapshot = await transaction.get(profileRef);
+                    const next = snapshot.exists() ? removeOneFreedomShackle(snapshot.data().freedom, id, shackle.name) : null;
+                    if (!next) return null;
+                    transaction.update(profileRef, { freedom: next });
+                    return next;
+                });
+                if (profileId !== deletingProfileId) return;
+                if (!updated) return showNotification('Nie usunięto kajdan: profil lub wybór uległ zmianie.');
+                if (state.freedom.removedShackleId !== id) state.freedom = normalizeFreedomState(updated);
+                render();
+                showNotification('Usunięto jedne kajdany. Nie będą już naliczać AURY.');
+            } catch (error) {
+                if (profileId === deletingProfileId) showNotification('Nie udało się potwierdzić usunięcia kajdan w chmurze. Sprawdź połączenie i spróbuj ponownie.');
+            } finally {
+                freedomDeletionInFlight = false;
+                const currentButton = document.getElementById('freedom-delete-shackle-button');
+                if (currentButton) currentButton.disabled = false;
+            }
+        };
+
         function renderFreedomModule() {
             if (!state.freedom) state.freedom = createDefaultFreedomState();
             const activeHost = document.getElementById('freedom-active-shackles');
@@ -2348,6 +2441,7 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
             const active = shackles.filter(item => item.status === 'active').sort(byType);
             const released = shackles.filter(item => item.status === 'released').sort(byType);
             renderFreedomProfileCorrection(active);
+            renderFreedomDeletion([...active, ...released]);
             const main = getActiveMainShackle();
             const score = Number(state.freedom.score) || 0;
             const today = freedomDateKey();
@@ -2467,7 +2561,8 @@ Wynik Wolności zostanie skorygowany o ${-delta > 0 ? '+' : ''}${-delta} AURY. Z
                 </div>`;
             }).join('') || '<div class="text-[10px] text-slate-600 font-tech">Brak zapisanych wpisów.</div>';
 
-            const events = state.freedom.events || [];
+            const removedShackleId = state.freedom.removedShackleId;
+            const events = (state.freedom.events || []).filter(event => !removedShackleId || event.shackleId !== removedShackleId);
             eventsHost.innerHTML = events.slice(0, 20).map(event => {
                 const delta = Number(event.delta) || 0;
                 const deltaText = delta > 0 ? `+${delta}` : String(delta);
@@ -3547,9 +3642,9 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
                 state.xp -= currentReq;
                 state.level++;
                 if (state.level > state.levelRewardHighWater) {
-                    state.coins = (Number(state.coins) || 0) + 30;
+                    state.coins = (Number(state.coins) || 0) + 20;
                     state.levelRewardHighWater = state.level;
-                    addLog(`NAGRODA ZA POZIOM ${state.level}: +30 ₵ do portfela.`, 'success');
+                    addLog(`NAGRODA ZA POZIOM ${state.level}: +20 ₵ do portfela.`, 'success');
                 }
                 const newRank = getRank(state.level);
                 playAudioLevelUp();
