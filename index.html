@@ -3676,15 +3676,20 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
 
         window.endDay = function() {
             const todayCycleKey = freedomDateKey();
-            if (state.lastEndDayDate === todayCycleKey) {
+            const recoveryDate = '2026-12-12';
+            const recovering = state.lastEndDayDate === todayCycleKey && todayCycleKey === recoveryDate
+                && state.endDayRecoveryDate !== todayCycleKey && state.lastReport?.date !== todayCycleKey;
+            if (state.lastEndDayDate === todayCycleKey && !recovering) {
                 showEndDayBlock('Cykl dnia został już dzisiaj zamknięty. Kolejny End of Day będzie dostępny po rozpoczęciu następnej doby.');
                 return;
             }
+            if (recovering && !window.confirm('Odzyskiwanie dnia 12.12.2026: potwierdź, że dzisiaj NIE otrzymałeś raportu ani depozytu za zamknięcie dnia. Rozliczyć aktualne zadania?')) return;
+            const recoveryTaskDate = recovering ? taskCycleDateKey() : todayCycleKey;
             if (closingWeekDateKey()) {
                 showEndDayBlock('Najpierw rozlicz ukończony tydzień przyciskiem „Nowy Tydzień”.');
                 return;
             }
-            const isRestDay = state.restDayDate === todayCycleKey;
+            const isRestDay = state.restDayDate === todayCycleKey || (recovering && state.restDayDate === recoveryTaskDate);
             const requiredNotes = isRestDay ? [] : ['sila', 'intelekt', 'wola'];
             const notesForToday = {};
             for (const key of requiredNotes) {
@@ -3698,7 +3703,7 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
                 notesForToday[key] = value.slice(0, 500);
             }
             const financeTaskForNote = (state.habits.finanse || []).find(item => item.id === 'finanse_praca');
-            const financeTaskResolved = !!(financeTaskForNote && ((financeTaskForNote.weeklySessionDates || []).includes(todayCycleKey) || financeTaskForNote.status === 'failed'));
+            const financeTaskResolved = !!(financeTaskForNote && ((financeTaskForNote.weeklySessionDates || []).some(date => date === todayCycleKey || date === recoveryTaskDate) || financeTaskForNote.status === 'failed'));
             if (financeTaskResolved && !isRestDay) {
                 const financeField = document.getElementById('note-finanse');
                 const financeValue = String(financeField ? financeField.value : ((state.categoryNotes || {}).finanse || '')).trim();
@@ -3708,6 +3713,22 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
                     return;
                 }
                 notesForToday.finanse = financeValue.slice(0, 500);
+            }
+            if (recovering) {
+                // Przenieś tylko nierozliczone sesje przypisane przez błędną blokadę do jutra.
+                for (const [cat, habits] of Object.entries(state.habits || {})) {
+                    for (const h of habits) {
+                        if (!h.weeklyTarget || h.linkedToFreedomMain) continue;
+                        const dates = h.weeklySessionDates || [];
+                        const ledger = state.weeklySessionDepositLedger || [];
+                        if (dates.includes(recoveryTaskDate) && !dates.includes(todayCycleKey)
+                            && !ledger.includes(getWeeklySessionDepositKey(cat, h.id, recoveryTaskDate))) {
+                            h.weeklySessionDates = dates.map(d => d === recoveryTaskDate ? todayCycleKey : d);
+                        }
+                    }
+                }
+                if (state.strengthKcalEntry?.date === recoveryTaskDate) state.strengthKcalEntry.date = todayCycleKey;
+                if (state.restDayDate === recoveryTaskDate) state.restDayDate = todayCycleKey;
             }
             state.categoryNotes = notesForToday;
 
@@ -3887,6 +3908,7 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
 
             const closureQuote = dailyClosingMessages[Math.floor(Math.random() * dailyClosingMessages.length)];
             state.lastReport = {
+                date: todayCycleKey,
                 dayNumber: state.daysCompleted,
                 isRestDay,
                 closureQuote,
@@ -3917,6 +3939,7 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
             };
 
             state.categoryNotes = { sila: '', intelekt: '', wola: '', finanse: '' };
+            if (recovering) state.endDayRecoveryDate = todayCycleKey;
             state.lastEndDayDate = todayCycleKey;
             if (state.restDayDate && state.restDayDate <= todayCycleKey) state.restDayDate = null;
             saveStateToCloud();
