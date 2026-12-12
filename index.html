@@ -3642,9 +3642,9 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
                 state.xp -= currentReq;
                 state.level++;
                 if (state.level > state.levelRewardHighWater) {
-                    state.coins = (Number(state.coins) || 0) + 20;
+                    state.coins = (Number(state.coins) || 0) + 30;
                     state.levelRewardHighWater = state.level;
-                    addLog(`NAGRODA ZA POZIOM ${state.level}: +20 ₵ do portfela.`, 'success');
+                    addLog(`NAGRODA ZA POZIOM ${state.level}: +30 ₵ do portfela.`, 'success');
                 }
                 const newRank = getRank(state.level);
                 playAudioLevelUp();
@@ -3669,14 +3669,19 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
         }
 
         // ZAKOŃCZENIE CYKLU DNIA Z SYMULACJĄ RYWALI (Tabela pucharów rośnie i spada, ale z przewagą wzrostu)
+        function showEndDayBlock(message) {
+            showNotification(message);
+            window.alert(message);
+        }
+
         window.endDay = function() {
             const todayCycleKey = freedomDateKey();
             if (state.lastEndDayDate === todayCycleKey) {
-                showNotification('Cykl dnia został już dzisiaj zamknięty. Kolejny End of Day będzie dostępny po rozpoczęciu następnej doby.');
+                showEndDayBlock('Cykl dnia został już dzisiaj zamknięty. Kolejny End of Day będzie dostępny po rozpoczęciu następnej doby.');
                 return;
             }
             if (closingWeekDateKey()) {
-                showNotification('Najpierw rozlicz ukończony tydzień przyciskiem „Nowy Tydzień”.');
+                showEndDayBlock('Najpierw rozlicz ukończony tydzień przyciskiem „Nowy Tydzień”.');
                 return;
             }
             const isRestDay = state.restDayDate === todayCycleKey;
@@ -3686,19 +3691,19 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
                 const field = document.getElementById(`note-${key}`);
                 const value = String(field ? field.value : ((state.categoryNotes || {})[key] || '')).trim();
                 if (value.length < 5) {
-                    showNotification(`Uzupełnij notatnik kategorii ${categoryNoteLabels[key]} (minimum 5 znaków), aby zamknąć dzień.`);
+                    showEndDayBlock(`Uzupełnij notatnik kategorii ${categoryNoteLabels[key]} (minimum 5 znaków), aby zamknąć dzień.`);
                     if (field) field.focus();
                     return;
                 }
                 notesForToday[key] = value.slice(0, 500);
             }
             const financeTaskForNote = (state.habits.finanse || []).find(item => item.id === 'finanse_praca');
-            const financeTaskResolved = !!(financeTaskForNote && ((financeTaskForNote.weeklySessionDates || []).includes(freedomDateKey()) && state.lastEndDayDate !== freedomDateKey() || financeTaskForNote.status === 'failed'));
+            const financeTaskResolved = !!(financeTaskForNote && ((financeTaskForNote.weeklySessionDates || []).includes(todayCycleKey) || financeTaskForNote.status === 'failed'));
             if (financeTaskResolved && !isRestDay) {
                 const financeField = document.getElementById('note-finanse');
                 const financeValue = String(financeField ? financeField.value : ((state.categoryNotes || {}).finanse || '')).trim();
                 if (financeValue.length < 5) {
-                    showNotification('Uzupełnij dziennik Finansów (minimum 5 znaków), ponieważ zadanie finansowe zostało rozliczone.');
+                    showEndDayBlock('Uzupełnij dziennik Finansów (minimum 5 znaków), ponieważ zadanie finansowe zostało rozliczone.');
                     if (financeField) financeField.focus();
                     return;
                 }
@@ -3921,12 +3926,12 @@ Koszt: -${requestedPenalty} XP (${hours} × 3 XP).`)) return;
 
         window.resetWeeklyCounters = function() {
             if (state.weekResetLocked) {
-                showNotification('Ten tydzień został już rozliczony. Wykonaj kolejne 7 cykli dnia przed następnym rozliczeniem.');
+                showEndDayBlock('Ten tydzień został już rozliczony. Wykonaj kolejne 7 cykli dnia przed następnym rozliczeniem.');
                 return;
             }
             const completedDailyCycles = Math.min(7, Number(state.weekDaysCompleted) || 0);
             if (completedDailyCycles < 7) {
-                showNotification(`Rozliczenie tygodnia jest dostępne po 7 zamkniętych cyklach dnia. Aktualny postęp: ${completedDailyCycles}/7.`);
+                showEndDayBlock(`Rozliczenie tygodnia jest dostępne po 7 zamkniętych cyklach dnia. Aktualny postęp: ${completedDailyCycles}/7.`);
                 return;
             }
             const cutoff = closingWeekDateKey();
